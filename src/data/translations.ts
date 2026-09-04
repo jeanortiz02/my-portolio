@@ -37,7 +37,7 @@ export const translations = {
     projects: {
       eyebrow: 'Portafolio seleccionado',
       title: 'Proyectos Destacados',
-      description: 'Soluciones completas construidas con arquitecturas limpias, rendimiento ágil y diseño centrado en el usuario.',
+      description: 'Soluciones construidas con tecnologías modernas y un buen rendimiento, centradas en ofrecer la mejor experiencia al usuario.',
       demo: 'Ver demo',
       code: 'Código',
     },
@@ -98,7 +98,7 @@ export const translations = {
     projects: {
       eyebrow: 'Selected portfolio',
       title: 'Featured Projects',
-      description: 'End-to-end solutions built with clean architecture, fast performance, and user-centered design.',
+      description: 'Solutions built with modern technologies and strong performance, focused on delivering the best user experience.',
       demo: 'Live demo',
       code: 'Code',
     },
