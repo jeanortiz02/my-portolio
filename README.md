@@ -1,23 +1,92 @@
-# Jean Carlos Ortiz — Portfolio
+# Portfolio personal — Jean Carlos Ortiz
 
-Landing page bilingüe para presentar el perfil, proyectos, habilidades y experiencia de Jean Carlos Ortiz.
+Landing page profesional para presentar mi perfil, proyectos, habilidades técnicas, experiencia y formación como desarrollador Full-Stack.
 
-## Stack
+La interfaz está disponible en inglés y español, utiliza el modo oscuro como tema inicial y se adapta a dispositivos móviles y pantallas de escritorio.
 
-- React 19 + TypeScript
-- Vite
+## Características
+
+- Contenido bilingüe con cambio de idioma persistente.
+- Temas claro y oscuro con preferencia guardada en el navegador.
+- Diseño responsive basado en componentes reutilizables.
+- Proyectos, habilidades, experiencia y educación administrados desde archivos de datos.
+- Contactos mediante iconos para correo, WhatsApp, GitHub y LinkedIn.
+- Botón configurable para enlazar un CV externo.
+- Navegación accesible, estados de foco y soporte para movimiento reducido.
+
+## Tecnologías
+
+- React 19 y TypeScript
+- Vite 8
 - Tailwind CSS 4
 - Phosphor Icons
-- Hanken Grotesk + JetBrains Mono
+- Hanken Grotesk y JetBrains Mono
+- ESLint
 
-## Desarrollo local
+## Requisitos
+
+- Node.js `^20.19.0` o `>=22.12.0`
+- npm
+
+## Instalación
 
 ```bash
+git clone <URL_DEL_REPOSITORIO>
+cd portfolio-personal
 npm install
 npm run dev
 ```
 
+Vite mostrará en la terminal la dirección local disponible para abrir el proyecto.
+
+## Scripts
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Inicia el servidor de desarrollo. |
+| `npm run build` | Valida TypeScript y genera la versión de producción en `dist/`. |
+| `npm run preview` | Sirve localmente la versión compilada. |
+| `npm run lint` | Ejecuta ESLint en el proyecto. |
+| `npm run qa:browser` | Prueba idioma, tema, navegación, enlaces, responsive y errores de consola. |
+
+La prueba de navegador utiliza Google Chrome Dev en macOS y guarda sus resultados locales en `.codex/qa/`, una carpeta excluida del repositorio.
+
+## Estructura principal
+
+```text
+src/
+├── assets/       # Imágenes y recursos visuales
+├── components/   # Componentes reutilizables
+├── config/       # Enlaces y configuración externa
+├── data/         # Contenido y traducciones
+├── hooks/        # Preferencias de idioma y tema
+├── sections/     # Secciones principales de la landing
+├── types/        # Tipos compartidos
+├── App.tsx
+└── index.css
+```
+
+## Personalización
+
+- Perfil, proyectos, habilidades, experiencia y formación: `src/data/portfolio.ts`.
+- Textos en inglés y español: `src/data/translations.ts`.
+- Contactos sociales: `src/components/ContactLinks.tsx`.
+- Fotografía profesional: `src/assets/jean-carlos-ortiz-portrait.png`.
+- Preferencias iniciales de idioma y tema: `src/hooks/usePreferences.ts`.
+
+### Enlace del CV
+
+El botón permanece inactivo mientras no exista una URL. Para habilitarlo, agrega el enlace público en `src/config/links.ts`:
+
+```ts
+export const portfolioLinks = {
+  cv: 'https://ejemplo.com/mi-cv',
+}
+```
+
 ## Validación
+
+Antes de entregar o publicar cambios, ejecuta:
 
 ```bash
 npm run lint
@@ -25,8 +94,8 @@ npm run build
 npm run qa:browser
 ```
 
-La prueba de navegador valida los cambios de idioma y tema, el menú móvil, el overflow responsive, los enlaces de contacto y los errores de consola. Las capturas resultantes se guardan en `.codex/qa/`.
+## Contacto
 
-## Enlace del CV
-
-El botón del CV permanece inactivo mientras no tenga una URL. Para conectarlo, pega el enlace público en `src/config/links.ts`.
+- Correo: [hello@jeancarlosortiz.com](mailto:hello@jeancarlosortiz.com)
+- GitHub: [jeanortiz02](https://github.com/jeanortiz02)
+- LinkedIn: [Jean Carlos Ortiz](https://www.linkedin.com/in/jean-carlos-ortiz-636119187/)
