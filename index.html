@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Jean Carlos Ortiz, a Full-Stack developer specializing in Next.js, React, TypeScript, and ASP.NET Core."
+    />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>Jean Carlos Ortiz — FullStack Developer</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        const savedLanguage = localStorage.getItem('portfolio-language')
+        const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark'
+        const initialLanguage = savedLanguage === 'es' || savedLanguage === 'en' ? savedLanguage : 'en'
+
+        document.documentElement.classList.toggle('dark', initialTheme === 'dark')
+        document.documentElement.style.colorScheme = initialTheme
+        document.documentElement.lang = initialLanguage
+      } catch {
+        document.documentElement.style.colorScheme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
