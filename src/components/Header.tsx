@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { List, Moon, Sun, X } from '@phosphor-icons/react'
 import logoWhite from '../assets/logo-white.svg'
 import logo from '../assets/logo.svg'
+import { portfolioLinks } from '../config/links'
 import { translations } from '../data/translations'
 import { useActiveSection } from '../hooks/useActiveSection'
 import type { Language } from '../types/portfolio'
@@ -18,6 +19,7 @@ const sections = ['experience', 'projects', 'contact'] as const
 
 export function Header({ language, onLanguageChange, theme, onThemeChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(sections)
   const copy = translations[language]
 
@@ -29,6 +31,13 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [menuOpen])
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   const links = sections.map((section) => (
     <a
@@ -43,9 +52,13 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
   ))
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
-      <div className="glass relative mx-auto flex max-w-4xl items-center justify-between gap-3 rounded-pill py-2 pr-2 pl-5">
-        <a href="#home" className="shrink-0" aria-label="Jean Carlos Ortiz">
+    <header className="panel-wrap sticky top-0 z-50 pt-3">
+      <div
+        className={`panel relative flex items-center justify-between gap-3 rounded-pill border py-2 transition-all duration-500 ease-smooth ${
+          scrolled ? 'glass px-3' : 'inset border-transparent'
+        }`}
+      >
+        <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-heading" aria-label="Jean Carlos Ortiz">
           <img src={theme === 'dark' ? logoWhite : logo} alt="" width="42" height="33" />
         </a>
 
@@ -70,6 +83,9 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
           >
             {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
+          <a href={portfolioLinks.cv[language]} target="_blank" rel="noreferrer" className="btn btn-primary btn-cv max-sm:hidden" data-cv-control>
+            CV
+          </a>
           <button
             type="button"
             className="icon-button md:hidden"
@@ -89,6 +105,9 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
             aria-label={copy.nav.label}
           >
             {links}
+            <a href={portfolioLinks.cv[language]} target="_blank" rel="noreferrer" className="nav-link sm:hidden">
+              CV
+            </a>
           </nav>
         ) : null}
       </div>

@@ -22,8 +22,8 @@ export function Contact({ language }: { language: Language }) {
   const copyLabel = { idle: copy.copy, copied: copy.copied, failed: copy.copyFailed }[status]
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
-      <div className="cta grid justify-items-center gap-5 rounded-hero px-6 py-16 text-center sm:py-20">
+    <section id="contact" className="panel-wrap mt-24 sm:mt-36" aria-labelledby="contact-title">
+      <div data-reveal className="cta panel inset grid justify-items-center gap-5 rounded-panel py-16 text-center sm:py-20">
         <h2 id="contact-title" className="section-title cta-title">
           {copy.title}
         </h2>

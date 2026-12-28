@@ -131,7 +131,7 @@ export const education: Education[] = [
   {
     degree: { es: 'Ingeniería en Software', en: 'Software Engineering' },
     institution: 'Universidad del Caribe (UNICARIBE)',
-    period: { es: '2024 — En curso', en: '2024 — In progress' },
+    period: { es: '2024 — Finales de 2027', en: '2024 — Late 2027' },
   },
   {
     degree: {

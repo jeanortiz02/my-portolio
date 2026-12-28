@@ -6,7 +6,7 @@ La interfaz está disponible en inglés y español, utiliza el modo claro como t
 
 ## Características
 
-- Contenido bilingüe con cambio de idioma persistente.
+- Contenido bilingüe: abre en el idioma del navegador (inglés si no es español ni inglés) y recuerda el cambio manual.
 - Temas claro y oscuro con preferencia guardada en el navegador.
 - Diseño responsive basado en componentes reutilizables.
 - Narrativa orientada a reclutamiento: experiencia, educación, proyectos, stack y contacto.
@@ -72,16 +72,19 @@ src/
 - Experiencia, educación, proyectos y habilidades: `src/data/portfolio.ts`.
 - Textos en inglés y español: `src/data/translations.ts`.
 - Contactos sociales: `src/components/ContactLinks.tsx`.
-- Fotografía profesional: `src/assets/jean-carlos-ortiz.jpg`.
+- Fotografía profesional: `src/assets/jean-carlos-cutout.png`.
 - Preferencias iniciales de idioma y tema: `src/hooks/usePreferences.ts`.
 
-### Enlace del CV
+### Enlaces del CV
 
-El botón permanece inactivo mientras no exista una URL. Para habilitarlo, agrega el enlace público en `src/config/links.ts`:
+Hay un CV por idioma en `src/config/links.ts`; el botón abre el del idioma activo:
 
 ```ts
 export const portfolioLinks = {
-  cv: 'https://ejemplo.com/mi-cv',
+  cv: {
+    es: 'https://ejemplo.com/cv-es',
+    en: 'https://ejemplo.com/cv-en',
+  },
 }
 ```
 

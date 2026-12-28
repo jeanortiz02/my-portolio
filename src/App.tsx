@@ -1,6 +1,7 @@
 import { Header } from './components/Header'
 import { translations } from './data/translations'
 import { usePreferences } from './hooks/usePreferences'
+import { useReveal } from './hooks/useReveal'
 import { Contact } from './sections/Contact'
 import { ExperienceSection } from './sections/Experience'
 import { Hero } from './sections/Hero'
@@ -9,6 +10,7 @@ import { Skills } from './sections/Skills'
 
 function App() {
   const { language, setLanguage, theme, toggleTheme } = usePreferences()
+  useReveal()
 
   return (
     <div className="min-h-screen overflow-x-clip pb-12">

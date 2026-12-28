@@ -1,13 +1,21 @@
+import { useState } from 'react'
 import { Collapsible } from '../components/Collapsible'
 import { SectionHeading } from '../components/SectionHeading'
 import { skillGroups } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language, SkillGroup } from '../types/portfolio'
 
-function SkillRow({ group, language }: { group: SkillGroup; language: Language }) {
+interface SkillRowProps {
+  group: SkillGroup
+  language: Language
+  open: boolean
+  onToggle: () => void
+}
+
+function SkillRow({ group, language, open, onToggle }: SkillRowProps) {
   return (
-    <div className="border-t border-line">
-        <Collapsible label={group.title[language]} className="w-full py-5 text-xl font-light text-heading">
+    <div data-reveal className={`skill-row border-t border-line ${open ? 'is-open' : ''}`}>
+        <Collapsible open={open} onToggle={onToggle} label={group.title[language]} className="toggle-row w-full py-4 text-xl font-light text-heading">
           <ul className="flex flex-wrap gap-2 pb-6">
             {group.skills.map((skill) => {
               const label = typeof skill === 'string' ? skill : skill[language]
@@ -24,15 +32,22 @@ function SkillRow({ group, language }: { group: SkillGroup; language: Language }
 }
 
 export function Skills({ language }: { language: Language }) {
+  // Solo una categoría abierta a la vez
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
-      <div className="band-dark rounded-hero p-7 sm:p-14">
       <SectionHeading id="skills-title" title={translations[language].skills.title} />
       <div className="border-b border-line">
         {skillGroups.map((group) => (
-          <SkillRow key={group.title.en} group={group} language={language} />
+          <SkillRow
+            key={group.title.en}
+            group={group}
+            language={language}
+            open={openGroup === group.title.en}
+            onToggle={() => setOpenGroup((current) => (current === group.title.en ? null : group.title.en))}
+          />
         ))}
-      </div>
       </div>
     </section>
   )

@@ -14,10 +14,14 @@
     <title>Jean Carlos Ortiz — FullStack Developer</title>
     <script>
       try {
-        const savedTheme = localStorage.getItem('portfolio-theme')
-        const savedLanguage = localStorage.getItem('portfolio-language')
+        const savedTheme = localStorage.getItem('portfolio-theme-choice')
+        const savedLanguage = localStorage.getItem('portfolio-language-choice')
         const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light'
-        const initialLanguage = savedLanguage === 'es' || savedLanguage === 'en' ? savedLanguage : 'en'
+        const browserLanguage = navigator.languages
+          .map((tag) => tag.slice(0, 2).toLowerCase())
+          .find((code) => code === 'es' || code === 'en')
+        const initialLanguage =
+          savedLanguage === 'es' || savedLanguage === 'en' ? savedLanguage : (browserLanguage ?? 'en')
 
         document.documentElement.classList.toggle('dark', initialTheme === 'dark')
         document.documentElement.style.colorScheme = initialTheme
