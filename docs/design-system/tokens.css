@@ -1,0 +1,43 @@
+/* Jean Carlos Ortiz — generated from tokens.json */
+:root {
+  --ink: #0b172b;
+  --slate: #334051;
+  --blue: #006aff;
+  --blue-hover: #0054c9;
+  --blue-deep: #004cb7;
+  --mist: #e3f8ff;
+  --white: #ffffff;
+  --body: #333333;
+  --line: #b3b5b7;
+  --gray: #939393;
+  --sky: #97e5ff;
+  --glass: rgba(255,255,255,0.62);
+  --glass-dark: rgba(255,255,255,0.07);
+  --glass-edge: rgba(255,255,255,0.75);
+  --glass-edge-dark: rgba(255,255,255,0.14);
+  --hairline: rgba(11,23,43,0.08);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 40px;
+  --space-6: 60px;
+  --space-7: 100px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-card: 28px;
+  --radius-panel: 40px;
+  --radius-hero-panel: 56px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(11,23,43,0.05), 0 2px 8px rgba(11,23,43,0.04);
+  --shadow-md: 0 2px 4px rgba(11,23,43,0.04), 0 12px 32px rgba(11,23,43,0.08);
+  --shadow-lg: 0 4px 8px rgba(11,23,43,0.05), 0 24px 56px rgba(11,23,43,0.13);
+  --shadow-blue: 0 8px 24px rgba(0,106,255,0.28);
+  --gradient-blue: linear-gradient(135deg, #006aff, #004cb7);
+  --gradient-slate: linear-gradient(160deg, #3d4b60, #0b172b);
+  --gradient-mist: linear-gradient(160deg, #f7fcff, #e3f8ff);
+  --gradient-word: linear-gradient(90deg, #006aff, #004cb7);
+  --blur-glass: 20px;
+  --font-display: Helvetica, Arial, sans-serif;
+  --font-text: Figtree, Helvetica, Arial, sans-serif;
+}
