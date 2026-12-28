@@ -50,7 +50,7 @@ export function ExperienceSection({ language }: { language: Language }) {
         <h3 className="text-sm text-accent">{copy.courses}</h3>
         <ul className="flex flex-wrap gap-2">
           {courses.map((course) => (
-            <li key={course.en} className="rounded-pill border border-line px-4 py-1.5 text-sm text-body">
+            <li key={course.en} className="chip rounded-pill border border-line px-4 py-1.5 text-sm text-body">
               {course[language]}
             </li>
           ))}

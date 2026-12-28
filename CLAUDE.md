@@ -19,10 +19,10 @@ No hay pruebas unitarias. Antes de entregar: `lint`, `build` y `qa:browser`.
 
 ## Estructura
 
-- `src/sections/`: la página cuenta una historia para quien quiera contratar, en este orden: Hero, Experience (experiencia, educación y cursos), Projects, Skills, Testimonials, Contact (`src/App.tsx`).
+- `src/sections/`: la página cuenta una historia para quien quiera contratar, en este orden: Hero, Experience (experiencia, educación y cursos), Projects, Skills, Services, Testimonials, Contact (`src/App.tsx`).
 - `/sobre-mi/`: `src/about.tsx` y `src/sections/About.tsx`. Las imágenes van en WebP.
 - `src/components/`: piezas reutilizables.
-- `src/data/portfolio.ts`: experiencia, educación, cursos, proyectos, habilidades y testimonios.
+- `src/data/portfolio.ts`: experiencia, educación, cursos, proyectos, habilidades, testimonios y servicios.
 - `src/data/translations.ts`: textos de interfaz en `es` y `en`.
 - `src/config/links.ts`: enlace del CV.
 - `src/hooks/usePreferences.ts`: tema e idioma, guardados en `localStorage`.

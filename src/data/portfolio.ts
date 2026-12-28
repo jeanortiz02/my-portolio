@@ -2,7 +2,7 @@ import personalOs from '../assets/personal-os.webp'
 import francis from '../assets/testimonials/francis.webp'
 import nohemi from '../assets/testimonials/nohemi.webp'
 import tecnoFurniture from '../assets/tecnofurniture.webp'
-import type { Education, Experience, Project, SkillGroup, Testimonial } from '../types/portfolio'
+import type { Education, Experience, Project, Service, SkillGroup, Testimonial } from '../types/portfolio'
 
 const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
@@ -79,6 +79,15 @@ export const skillGroups: SkillGroup[] = [
   {
     title: { es: 'Herramientas & DevOps', en: 'Tools & DevOps' },
     skills: ['Git & GitHub', 'Docker', 'Visual Studio', 'VS Code', 'N8N Automation'],
+  },
+  {
+    title: { es: 'WordPress', en: 'WordPress' },
+    skills: [
+      'Elementor',
+      { es: 'Páginas corporativas', en: 'Corporate websites' },
+      'Landing pages',
+      { es: 'Rediseño web', en: 'Website redesign' },
+    ],
   },
   {
     title: { es: 'UI/UX & Diseño', en: 'UI/UX & Design' },
@@ -194,5 +203,47 @@ export const testimonials: Testimonial[] = [
       en: 'Excellent design, a minimalist approach and on-time delivery. Professional, committed and very easy to work with.',
     },
     photo: nohemi,
+  },
+]
+
+export const services: Service[] = [
+  {
+    kind: 'web',
+    title: { es: 'Diseño web', en: 'Web design' },
+    description: {
+      es: 'Diseño páginas web modernas, visualmente atractivas y enfocadas en la experiencia del usuario.',
+      en: 'I design modern, good-looking websites focused on the user experience.',
+    },
+    items: [
+      { es: 'Diseño web personalizado', en: 'Custom web design' },
+      { es: 'Diseño responsive', en: 'Responsive design' },
+      { es: 'Estructura visual orientada a conversión', en: 'Visual structure built to convert' },
+    ],
+  },
+  {
+    kind: 'code',
+    title: { es: 'Programación', en: 'Programming' },
+    description: {
+      es: 'Desarrollo a medida mediante programación, aplicando buenas prácticas de desarrollo de software.',
+      en: 'Custom development in code, following good software development practices.',
+    },
+    items: [
+      { es: 'Aplicaciones web a medida', en: 'Custom web applications' },
+      { es: 'APIs y bases de datos', en: 'APIs and databases' },
+      { es: 'Inicio de sesión y panel de administración', en: 'Login and admin panel' },
+    ],
+  },
+  {
+    kind: 'graphic',
+    title: { es: 'Diseño gráfico', en: 'Graphic design' },
+    description: {
+      es: 'Diseño piezas gráficas que fortalecen la identidad visual de tu marca.',
+      en: 'I design graphics that strengthen your brand’s visual identity.',
+    },
+    items: [
+      { es: 'Diseño gráfico digital', en: 'Digital graphic design' },
+      { es: 'Recursos para web y redes sociales', en: 'Assets for web and social media' },
+      { es: 'Coherencia visual y branding básico', en: 'Visual consistency and basic branding' },
+    ],
   },
 ]

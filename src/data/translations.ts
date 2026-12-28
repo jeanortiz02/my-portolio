@@ -42,6 +42,7 @@ export const translations = {
       imageAlt: 'Captura de',
     },
     skills: { title: 'Con qué trabajo' },
+    services: { title: 'Servicios', cta: 'Escríbeme' },
     testimonials: {
       title: 'Testimonios',
       lead: 'Mis historias de éxito',
@@ -102,7 +103,7 @@ export const translations = {
       titleSecond: 'Developer',
       intro: "I'm Jean Carlos. I build web apps with React, Next.js and TypeScript.",
       primary: 'See my work',
-      secondary: 'Email me',
+      secondary: 'Message me',
       portrait: 'Photo of Jean Carlos Ortiz',
       noteTitle: 'Hiring?',
       noteText: "Write me and let's talk.",
@@ -126,6 +127,7 @@ export const translations = {
       imageAlt: 'Screenshot of',
     },
     skills: { title: 'What I work with' },
+    services: { title: 'Services', cta: 'Message me' },
     testimonials: {
       title: 'Testimonials',
       lead: 'My success stories',
@@ -161,7 +163,7 @@ export const translations = {
     contact: {
       title: "Let's talk?",
       description: "If you're looking for a developer for your team, write me.",
-      write: 'Email me',
+      write: 'Message me',
       copy: 'Copy email',
       copied: 'Email copied',
       copyFailed: "Couldn't copy",

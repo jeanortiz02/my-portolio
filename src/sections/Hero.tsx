@@ -1,5 +1,6 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
 import portrait from '../assets/jean-carlos-cutout.webp'
+import { whatsappUrl } from '../config/links'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
@@ -19,7 +20,7 @@ export function Hero({ language }: { language: Language }) {
             <a href="#projects" className="btn btn-primary">
               {copy.primary}
             </a>
-            <a href="#contact" className="btn btn-outline">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
               {copy.secondary}
             </a>
           </div>
@@ -46,7 +47,9 @@ export function Hero({ language }: { language: Language }) {
         </div>
 
         <a
-          href="#contact"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
           className="hero-note group relative z-10 m-3 flex items-center justify-between gap-6 rounded-card p-5 lg:absolute lg:right-20 lg:bottom-8 lg:m-0 lg:w-80"
         >
           <span>

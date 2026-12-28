@@ -47,3 +47,10 @@ export interface Testimonial {
   quote: LocalizedText
   photo: string
 }
+
+export interface Service {
+  kind: 'web' | 'code' | 'graphic'
+  title: LocalizedText
+  description: LocalizedText
+  items: LocalizedText[]
+}

@@ -6,12 +6,12 @@ import {
   LinkedinLogo,
   WhatsappLogo,
 } from '@phosphor-icons/react'
-import { contactEmail } from '../config/links'
+import { contactEmail, whatsappUrl } from '../config/links'
 import type { ContactKind } from '../types/portfolio'
 
 const contacts: Array<{ kind: ContactKind; href: string; label: string }> = [
   { kind: 'email', href: `mailto:${contactEmail}`, label: 'Email' },
-  { kind: 'whatsapp', href: 'https://wa.me/18099569709', label: 'WhatsApp' },
+  { kind: 'whatsapp', href: whatsappUrl, label: 'WhatsApp' },
   { kind: 'github', href: 'https://github.com/jeanortiz02', label: 'GitHub' },
   {
     kind: 'linkedin',

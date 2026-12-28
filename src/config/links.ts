@@ -13,3 +13,5 @@ export const portfolioLinks: PortfolioLinks = {
 }
 
 export const contactEmail = 'hello@jeancarlosortiz.com'
+
+export const whatsappUrl = 'https://wa.me/18099569709'

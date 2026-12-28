@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Check, Copy, PaperPlaneTilt } from '@phosphor-icons/react'
+import { Check, Copy, WhatsappLogo } from '@phosphor-icons/react'
 import { ContactLinks } from '../components/ContactLinks'
-import { contactEmail } from '../config/links'
+import { contactEmail, whatsappUrl } from '../config/links'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
@@ -29,8 +29,8 @@ export function Contact({ language }: { language: Language }) {
         </h2>
         <p className="max-w-sm text-lg leading-8 text-muted">{copy.description}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={`mailto:${contactEmail}`} className="btn btn-primary">
-            <PaperPlaneTilt size={18} aria-hidden="true" />
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+            <WhatsappLogo size={18} aria-hidden="true" />
             {copy.write}
           </a>
           <button type="button" className="btn btn-soft" onClick={copyEmail}>

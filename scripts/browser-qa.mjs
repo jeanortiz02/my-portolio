@@ -122,7 +122,7 @@ try {
     contactIconCount: document.querySelectorAll('#contact a').length,
     updatedEmailPresent: Boolean(document.querySelector('#contact a[href="mailto:hello@jeancarlosortiz.com"]')),
     phoneLinkPresent: Boolean(document.querySelector('#contact a[href^="tel:"]')),
-    heroContactButtonPresent: Boolean(document.querySelector('#home a[href="#contact"]')),
+    heroContactButtonPresent: Boolean(document.querySelector('#home a[href^="https://wa.me/"]')),
     experienceEntries: document.querySelectorAll('#experience ol h3').length,
     courseCount: document.querySelectorAll('#experience ul.flex li').length,
     brokenImages: [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src),

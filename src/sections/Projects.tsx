@@ -218,7 +218,7 @@ export function Projects({ language }: { language: Language }) {
               <p className="mt-4 text-lg leading-8 text-body">{project.description[language]}</p>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((technology) => (
-                  <li key={technology} className="rounded-pill border border-line px-3 py-1 text-sm text-body">
+                  <li key={technology} className="chip rounded-pill border border-line px-3 py-1 text-sm text-body">
                     {technology}
                   </li>
                 ))}

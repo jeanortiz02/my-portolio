@@ -279,6 +279,25 @@ body {
 [data-reveal]:nth-child(even) > .photo-card { rotate: 3deg; }
 [data-reveal] > .photo-card:hover { rotate: 0deg; scale: 1.02; box-shadow: var(--shadow-lg); }
 
+/* Tarjetas de servicios: azul, celeste y oscura, iguales en ambos temas */
+.service-web { background: var(--blue); color: var(--white); }
+.service-code { background: var(--mist); color: var(--ink); }
+.service-graphic { background: var(--slate); color: var(--white); }
+.service-web :focus-visible, .service-graphic :focus-visible { outline-color: var(--white); }
+html .service-card .btn { background: var(--mist); color: var(--ink); }
+html .service-code .btn { background: transparent; border-color: var(--ink); }
+html .service-card .btn:is(:hover, :focus-visible) { background: var(--white); color: var(--blue-deep); border-color: transparent; }
+
+.service-card { transition: transform 0.45s var(--ease-smooth, ease), box-shadow 0.45s ease; }
+.service-icon { display: flex; width: 3.5rem; height: 3.5rem; align-items: center; justify-content: center; transition: transform 0.45s var(--ease-smooth, ease); }
+/* El de programación va en un cuadro azul con los signos en blanco */
+.service-code .service-icon { border-radius: var(--radius-md); background: var(--gradient-blue); color: var(--white); box-shadow: var(--shadow-blue); }
+.service-card:hover { box-shadow: var(--shadow-lg); }
+@media (prefers-reduced-motion: no-preference) {
+  .service-card:hover { transform: translateY(-0.6rem); }
+  .service-card:hover .service-icon { transform: rotate(-8deg) scale(1.15); }
+}
+
 /* Vitrina de proyectos */
 .showcase {
   --text-heading: var(--white);
@@ -358,14 +377,16 @@ body {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(135deg, var(--sky), var(--blue) 50%, var(--blue-deep));
+  padding: 2px;
+  /* Misma regla que los chips: celeste mezclado con azul para que se vea parejo sobre blanco */
+  background: conic-gradient(from var(--cta-angle), color-mix(in srgb, var(--sky), var(--blue) 40%), var(--blue) 25%, color-mix(in srgb, var(--sky), var(--blue) 40%) 50%, var(--blue) 75%, color-mix(in srgb, var(--sky), var(--blue) 40%));
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
 }
+.dark .btn::before, .dark .icon-button::before { background: conic-gradient(from var(--cta-angle), var(--sky), var(--blue) 25%, var(--sky) 50%, var(--blue) 75%, var(--sky)); }
 html .btn:hover::before, html .btn:focus-visible::before,
 html .icon-button:hover::before, html .icon-button:focus-visible::before { opacity: 1; }
 html .btn:hover, html .icon-button:hover {
@@ -391,7 +412,13 @@ html .cta .btn-primary:is(:hover, :focus-visible) { background: var(--sky); colo
 html .showcase .btn::before, html .showcase .icon-button::before,
 html .cta .btn::before, html .cta .icon-button::before {
   padding: 2px;
-  background: linear-gradient(135deg, var(--white), var(--sky) 50%, var(--white));
+  background: conic-gradient(from var(--cta-angle), var(--white), var(--sky) 25%, var(--white) 50%, var(--sky) 75%, var(--white));
+}
+
+/* El borde degradado gira, igual que en los chips */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover::before, .btn:focus-visible::before,
+  .icon-button:hover::before, .icon-button:focus-visible::before { animation: cta-border 2.5s linear infinite; }
 }
 
 /* Botón azul: en hover se funde a un azul más oscuro */
@@ -429,8 +456,10 @@ html .btn-primary:not(.showcase .btn, .cta .btn):hover::before { opacity: 0; }
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--cta-angle), var(--sky), var(--blue) 25%, var(--sky) 50%, var(--blue) 75%, var(--sky));
+  padding: 2px;
+  /* El celeste va mezclado con azul: puro casi no se ve sobre blanco y ese lado parecía más fino */
+  --chip-light: color-mix(in srgb, var(--sky), var(--blue) 40%);
+  background: conic-gradient(from var(--cta-angle), var(--chip-light), var(--blue) 25%, var(--chip-light) 50%, var(--blue) 75%, var(--chip-light));
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0;
@@ -444,6 +473,10 @@ html .btn-primary:not(.showcase .btn, .cta .btn):hover::before { opacity: 0; }
   box-shadow: var(--shadow-md);
 }
 .chip:hover::before { opacity: 1; }
+/* Sobre azul (oscuro y proyectos) el celeste puro sí se ve */
+.dark .chip::before, .showcase .chip::before { --chip-light: var(--sky); }
+.showcase .chip::before { background: conic-gradient(from var(--cta-angle), var(--sky), var(--white) 25%, var(--sky) 50%, var(--white) 75%, var(--sky)); }
+.showcase .chip:hover { background: var(--glass-dark); }
 @media (prefers-reduced-motion: no-preference) {
   .chip:hover { transform: translateY(-2px); }
   .chip:hover::before { animation: cta-border 2.5s linear infinite; }
