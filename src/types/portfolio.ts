@@ -2,7 +2,9 @@ export type Language = 'es' | 'en'
 
 export type LocalizedText = Record<Language, string>
 
-export type ContactKind = 'email' | 'github' | 'linkedin' | 'whatsapp'
+export type ContactKind = 'email' | 'github' | 'linkedin' | 'whatsapp' | 'behance' | 'instagram'
+
+export type Page = 'home' | 'about'
 
 export interface Project {
   title: string
@@ -37,4 +39,11 @@ export interface Education {
   degree: LocalizedText
   institution: string
   period: LocalizedText
+}
+
+export interface Testimonial {
+  name: string
+  role: LocalizedText
+  quote: LocalizedText
+  photo: string
 }

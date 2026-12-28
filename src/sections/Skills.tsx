@@ -16,11 +16,11 @@ function SkillRow({ group, language, open, onToggle }: SkillRowProps) {
   return (
     <div data-reveal className={`skill-row border-t border-line ${open ? 'is-open' : ''}`}>
         <Collapsible open={open} onToggle={onToggle} label={group.title[language]} className="toggle-row w-full py-4 text-xl font-light text-heading">
-          <ul className="flex flex-wrap gap-2 pb-6">
+          <ul className="flex flex-wrap gap-2 pt-1 pb-6">
             {group.skills.map((skill) => {
               const label = typeof skill === 'string' ? skill : skill[language]
               return (
-                <li key={label} className="rounded-pill border border-line px-4 py-1.5 text-sm font-normal text-body">
+                <li key={label} className="chip rounded-pill border border-line px-4 py-1.5 text-sm font-normal text-body">
                   {label}
                 </li>
               )

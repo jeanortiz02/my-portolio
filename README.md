@@ -71,8 +71,9 @@ src/
 
 - Experiencia, educación, proyectos y habilidades: `src/data/portfolio.ts`.
 - Textos en inglés y español: `src/data/translations.ts`.
+- Página «Sobre mí» (`/sobre-mi/`): `src/sections/About.tsx` y sus fotos en `src/assets/about/`.
 - Contactos sociales: `src/components/ContactLinks.tsx`.
-- Fotografía profesional: `src/assets/jean-carlos-cutout.png`.
+- Fotografía profesional: `src/assets/jean-carlos-cutout.webp`.
 - Preferencias iniciales de idioma y tema: `src/hooks/usePreferences.ts`.
 
 ### Enlaces del CV

@@ -10,6 +10,11 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'sobre-mi/index.html'],
+    },
+  },
   server: {
     host: '0.0.0.0',
     allowedHosts: ['terminal.local'],

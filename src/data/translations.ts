@@ -6,6 +6,7 @@ export const translations = {
       label: 'Navegación principal',
       experience: 'Experiencia',
       projects: 'Proyectos',
+      about: 'Sobre mí',
       contact: 'Contacto',
       menuOpen: 'Abrir menú',
       menuClose: 'Cerrar menú',
@@ -41,6 +42,38 @@ export const translations = {
       imageAlt: 'Captura de',
     },
     skills: { title: 'Con qué trabajo' },
+    testimonials: {
+      title: 'Testimonios',
+      lead: 'Mis historias de éxito',
+      text: 'Trabajo con clientes que buscan algo más que una página web: buscan una solución digital bien pensada, funcional y con proyección a largo plazo.',
+      rating: '5 de 5 estrellas',
+    },
+    about: {
+      title: 'Sobre mí',
+      portrait: 'Retrato de Jean Carlos Ortiz sonriendo',
+      lead: 'Me considero una persona proactiva, muy organizada y me gusta aprender cosas nuevas.',
+      paragraphs: [
+        'Si veo algo que se puede mejorar, no espero a que me lo pidan.',
+        'Me gusta tener todo en orden antes de empezar: qué hay que hacer, para cuándo y por dónde arrancar.',
+        'Cuando no sé cómo se hace algo, lo investigo y lo pruebo hasta entenderlo.',
+      ],
+      cv: 'Ver CV',
+      projects: 'Ver proyectos',
+      award: {
+        title: 'Colaborador del año',
+        text: 'En ADOSE me reconocieron como colaborador del año.',
+        alt: 'Jean Carlos con su reconocimiento de colaborador del año, junto a dos compañeros',
+      },
+      outside: {
+        title: 'Fuera del código',
+        text: 'Me apasiona la comunicación digital. Asesoro a iglesias adventistas en redes sociales y hago contenido, video y fotografía.',
+      },
+      photos: {
+        work: { caption: 'Un día de trabajo.', alt: 'Jean Carlos sonriendo con el pulgar arriba' },
+        talk: { caption: 'Explicando herramientas de comunicación.', alt: 'Jean Carlos presentando frente a una pantalla' },
+        design: { caption: 'Diseñando en pleno evento.', alt: 'Jean Carlos de espaldas, diseñando en su laptop' },
+      },
+    },
     contact: {
       title: '¿Hablamos?',
       description: 'Si buscas un programador para tu equipo, escríbeme.',
@@ -57,6 +90,7 @@ export const translations = {
       label: 'Primary navigation',
       experience: 'Experience',
       projects: 'Projects',
+      about: 'About',
       contact: 'Contact',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
@@ -92,6 +126,38 @@ export const translations = {
       imageAlt: 'Screenshot of',
     },
     skills: { title: 'What I work with' },
+    testimonials: {
+      title: 'Testimonials',
+      lead: 'My success stories',
+      text: 'I work with clients who want more than a web page: they want a well-thought-out, functional digital solution built for the long run.',
+      rating: '5 out of 5 stars',
+    },
+    about: {
+      title: 'About me',
+      portrait: 'Portrait of Jean Carlos Ortiz smiling',
+      lead: "I'm a proactive, very organized person and I enjoy learning new things.",
+      paragraphs: [
+        "If I see something that can be better, I don't wait to be asked.",
+        'I like having things in order before I start: what needs doing, by when and where to begin.',
+        "When I don't know how to do something, I look it up and try it until I understand it.",
+      ],
+      cv: 'View CV',
+      projects: 'See my work',
+      award: {
+        title: 'Collaborator of the year',
+        text: 'ADOSE recognized me as collaborator of the year.',
+        alt: 'Jean Carlos holding his collaborator of the year award, next to two colleagues',
+      },
+      outside: {
+        title: 'Outside the code',
+        text: 'I love digital communication. I advise Adventist churches on social media and make content, video and photography.',
+      },
+      photos: {
+        work: { caption: 'A day at work.', alt: 'Jean Carlos smiling and giving a thumbs up' },
+        talk: { caption: 'Explaining communication tools.', alt: 'Jean Carlos presenting in front of a screen' },
+        design: { caption: 'Designing in the middle of an event.', alt: 'Jean Carlos seen from behind, designing on a laptop' },
+      },
+    },
     contact: {
       title: "Let's talk?",
       description: "If you're looking for a developer for your team, write me.",

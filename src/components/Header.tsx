@@ -4,19 +4,20 @@ import logoWhite from '../assets/logo-white.svg'
 import logo from '../assets/logo.svg'
 import { portfolioLinks } from '../config/links'
 import { translations } from '../data/translations'
-import type { Language } from '../types/portfolio'
+import type { Language, Page } from '../types/portfolio'
 import { withTransition } from '../utils/withTransition'
 
 interface HeaderProps {
+  page: Page
   language: Language
   onLanguageChange: (language: Language) => void
   theme: 'light' | 'dark'
   onThemeChange: () => void
 }
 
-const sections = ['experience', 'projects', 'contact'] as const
+const sections = ['experience', 'projects', 'about', 'contact'] as const
 
-export function Header({ language, onLanguageChange, theme, onThemeChange }: HeaderProps) {
+export function Header({ page, language, onLanguageChange, theme, onThemeChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const copy = translations[language]
 
@@ -32,7 +33,11 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
   const links = sections.map((section) => (
     <a
       key={section}
-      href={`#${section}`}
+      // «Sobre mí» es otra página; el contacto existe en las dos.
+      href={
+        section === 'about' ? '/sobre-mi/' : section === 'contact' || page === 'home' ? `#${section}` : `/#${section}`
+      }
+      aria-current={section === 'about' && page === 'about' ? 'page' : undefined}
       className="nav-link"
       onClick={() => setMenuOpen(false)}
     >
@@ -45,7 +50,7 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
       <div
         className="panel inset relative flex items-center justify-between gap-3 py-2"
       >
-        <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-heading" aria-label="Jean Carlos Ortiz">
+        <a href={page === 'home' ? '#home' : '/'} className="flex shrink-0 items-center gap-2 font-semibold text-heading" aria-label="Jean Carlos Ortiz">
           <img src={theme === 'dark' ? logoWhite : logo} alt="" width="42" height="33" />
         </a>
 

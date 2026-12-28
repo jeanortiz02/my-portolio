@@ -1,6 +1,8 @@
 import {
+  BehanceLogo,
   EnvelopeSimple,
   GithubLogo,
+  InstagramLogo,
   LinkedinLogo,
   WhatsappLogo,
 } from '@phosphor-icons/react'
@@ -18,17 +20,25 @@ const contacts: Array<{ kind: ContactKind; href: string; label: string }> = [
   },
 ]
 
+// Perfiles de diseño y redes: solo en «Sobre mí».
+const socialContacts: typeof contacts = [
+  { kind: 'behance', href: 'https://www.behance.net/jeancaortizp', label: 'Behance' },
+  { kind: 'instagram', href: 'https://www.instagram.com/jeancarlosortiz02/', label: 'Instagram' },
+]
+
 const icons = {
+  behance: BehanceLogo,
+  instagram: InstagramLogo,
   email: EnvelopeSimple,
   whatsapp: WhatsappLogo,
   github: GithubLogo,
   linkedin: LinkedinLogo,
 }
 
-export function ContactLinks() {
+export function ContactLinks({ social = false }: { social?: boolean }) {
   return (
     <ul className="flex flex-wrap items-center gap-3">
-      {contacts.map(({ kind, href, label }) => {
+      {(social ? [...contacts, ...socialContacts] : contacts).map(({ kind, href, label }) => {
         const Icon = icons[kind]
         const isExternal = href.startsWith('http')
 

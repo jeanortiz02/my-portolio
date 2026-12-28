@@ -1,5 +1,5 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
-import portrait from '../assets/jean-carlos-cutout.png'
+import portrait from '../assets/jean-carlos-cutout.webp'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 

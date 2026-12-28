@@ -203,6 +203,7 @@ body {
     transition: background-color 0.2s, color 0.2s;
   }
   .nav-link:hover { color: var(--text-heading); }
+  .nav-link[aria-current] { color: var(--text-accent); }
 }
 
 .collapse-panel {
@@ -264,6 +265,20 @@ body {
 }
 
 /* Radio concéntrico: radius-card (28) - relleno (16) = radius-sm (12) */
+.testimonial-light { background: var(--mist); color: var(--ink); }
+.testimonial-dark { background: var(--slate); color: var(--white); }
+
+/* Fotos de «Fuera del código»: algo inclinadas, se enderezan en hover */
+.photo-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-edge);
+  box-shadow: var(--shadow-md);
+  rotate: -3deg;
+  transition: rotate 0.45s var(--ease-smooth, ease), scale 0.45s var(--ease-smooth, ease), box-shadow 0.45s ease;
+}
+[data-reveal]:nth-child(even) > .photo-card { rotate: 3deg; }
+[data-reveal] > .photo-card:hover { rotate: 0deg; scale: 1.02; box-shadow: var(--shadow-lg); }
+
 /* Vitrina de proyectos */
 .showcase {
   --text-heading: var(--white);
@@ -403,6 +418,36 @@ html .btn-primary:not(.showcase .btn, .cta .btn):is(:hover, :focus-visible) {
 }
 html .btn-primary:not(.showcase .btn, .cta .btn):is(:hover, :focus-visible)::after { opacity: 1; }
 html .btn-primary:not(.showcase .btn, .cta .btn):hover::before { opacity: 0; }
+
+/* Chips de habilidades: en hover, borde degradado que gira (mismo giro que .cta) */
+.chip {
+  position: relative;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--cta-angle), var(--sky), var(--blue) 25%, var(--sky) 50%, var(--blue) 75%, var(--sky));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.chip:hover {
+  border-color: transparent;
+  background: var(--frost);
+  color: var(--text-heading);
+  box-shadow: var(--shadow-md);
+}
+.chip:hover::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .chip:hover { transform: translateY(-2px); }
+  .chip:hover::before { animation: cta-border 2.5s linear infinite; }
+}
 
 /* Fuera de capas para ganar a las utilidades de color */
 .skill-row.is-open .toggle-row { color: var(--text-accent); font-weight: 500; }

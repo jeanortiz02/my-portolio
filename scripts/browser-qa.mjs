@@ -249,7 +249,21 @@ try {
   const mobilePath = join(qaDirectory, 'implementation-mobile-dark-menu.png')
   await writeFile(mobilePath, Buffer.from(mobileScreenshot.data, 'base64'))
 
+  await send('Page.navigate', { url: 'http://localhost:4173/sobre-mi/' })
+  await new Promise((resolvePromise) => setTimeout(resolvePromise, 650))
+  // Las fotos cargan en diferido: se fuerzan para comprobar que ninguna está rota.
+  const aboutPage = await evaluate(`Promise.all([...document.querySelectorAll('main img')].map((image) => {
+    image.loading = 'eager'
+    return image.decode().then(() => true, () => false)
+  })).then((loaded) => ({
+    heading: document.querySelector('h1')?.textContent,
+    images: loaded.length,
+    brokenImages: loaded.filter((ok) => !ok).length,
+    horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  }))`)
+
   const results = {
+    aboutPage,
     viewport: { desktop: '1280x800', mobile: '390x844', deviceScaleFactor: 1 },
     desktopInitial,
     skillToggle,

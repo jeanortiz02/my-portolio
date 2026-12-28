@@ -1,6 +1,8 @@
-import personalOs from '../assets/personal-os.png'
-import tecnoFurniture from '../assets/tecnofurniture.png'
-import type { Education, Experience, Project, SkillGroup } from '../types/portfolio'
+import personalOs from '../assets/personal-os.webp'
+import francis from '../assets/testimonials/francis.webp'
+import nohemi from '../assets/testimonials/nohemi.webp'
+import tecnoFurniture from '../assets/tecnofurniture.webp'
+import type { Education, Experience, Project, SkillGroup, Testimonial } from '../types/portfolio'
 
 const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
@@ -172,4 +174,25 @@ export const courses = [
   { es: 'WordPress', en: 'WordPress' },
   { es: 'Angular', en: 'Angular' },
   { es: 'C#', en: 'C#' },
+]
+
+export const testimonials: Testimonial[] = [
+  {
+    name: 'Pr. Francis Contreras',
+    role: { es: 'Secretario ejecutivo, Adventistas del Sureste', en: 'Executive Secretary, Southeast Adventists' },
+    quote: {
+      es: 'Trabajar con Jean Carlos fue un antes y un después para nuestra presencia digital. La nueva web superó nuestras expectativas tanto en diseño como en funcionalidad. Destaco su organización, enfoque técnico y compromiso con el proyecto.',
+      en: 'Working with Jean Carlos was a turning point for our digital presence. The new website exceeded our expectations in both design and functionality. I highlight their organization, technical focus and commitment to the project.',
+    },
+    photo: francis,
+  },
+  {
+    name: 'Nohemí Belandria',
+    role: { es: 'Gerente de proyectos de redes sociales', en: 'Social media project manager' },
+    quote: {
+      es: 'Excelente diseño, enfoque minimalista y cumplimiento en los tiempos de entrega. Profesional, comprometido y muy fácil de trabajar.',
+      en: 'Excellent design, a minimalist approach and on-time delivery. Professional, committed and very easy to work with.',
+    },
+    photo: nohemi,
+  },
 ]
