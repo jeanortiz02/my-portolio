@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowUpRight, GithubLogo, Pause, Play, X } from '@phosphor-icons/react'
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
+import { ArrowUpRight, CaretLeft, CaretRight, GithubLogo, Pause, Play, X } from '@phosphor-icons/react'
 import { projects } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language, Project } from '../types/portfolio'
@@ -15,12 +15,13 @@ export function Projects({ language }: { language: Language }) {
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [rotate, setRotate] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => !window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches,
   )
   const [hold, setHold] = useState(false)
   const [visible, setVisible] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const playerRef = useRef<HTMLDivElement>(null)
+  const touch = useRef({ x: 0, y: 0 })
   const project = projects[active]
 
   useEffect(() => {
@@ -49,6 +50,15 @@ export function Projects({ language }: { language: Language }) {
     if (!playing) playerRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
+  const move = (step: number) => choose((active + step + projects.length) % projects.length)
+
+  // Deslizar la imagen hacia los lados cambia de proyecto (un gesto vertical sigue siendo scroll).
+  const swipe = (event: TouchEvent) => {
+    const dx = event.changedTouches[0].clientX - touch.current.x
+    const dy = event.changedTouches[0].clientY - touch.current.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1)
+  }
+
   const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
     if (!step) return
@@ -73,7 +83,7 @@ export function Projects({ language }: { language: Language }) {
         onFocus={() => setHold(true)}
         onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setHold(false)}
       >
-        <div className="shell">
+        <div className="shell flex flex-col">
           <div className="mb-10 flex items-end justify-between gap-4">
             <h2 id="projects-title" className="section-title">
               {copy.title}
@@ -88,6 +98,47 @@ export function Projects({ language }: { language: Language }) {
             </button>
           </div>
 
+          <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-6 lg:order-last lg:mt-10 lg:mb-0" role="tablist" aria-label={copy.title} onKeyDown={handleKeys}>
+            {projects.map((item, index) => {
+              const selected = index === active
+              return (
+                <button
+                  key={item.title}
+                  id={`project-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="project-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => choose(index)}
+                  className={`group cursor-pointer transition-all duration-300 max-sm:min-h-11 max-sm:rounded-pill max-sm:border max-sm:px-3 max-sm:text-center sm:text-left ${
+                    selected ? 'max-sm:border-white max-sm:bg-white' : 'max-sm:border-white/40 sm:opacity-60 sm:hover:opacity-100'
+                  }`}
+                >
+                  <span className="block h-1 overflow-hidden rounded-pill bg-white/25 max-sm:hidden">
+                    {selected ? (
+                      <span
+                        className={`block h-full bg-white ${rotate ? 'progress' : ''}`}
+                        style={{ animationPlayState: hold || !visible ? 'paused' : 'running' }}
+                        onAnimationEnd={() => show((active + 1) % projects.length)}
+                      />
+                    ) : null}
+                  </span>
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="mt-3 aspect-video w-full rounded-inner object-cover object-center transition-transform duration-300 group-hover:-translate-y-1 max-sm:hidden"
+                  />
+                  <span className={`block text-sm leading-5 sm:mt-3 sm:text-base sm:text-heading ${selected ? 'max-sm:font-medium max-sm:text-[var(--blue-deep)]' : 'text-heading'}`}>
+                    {item.title}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
           <div
             key={project.title}
             id="project-panel"
@@ -95,7 +146,13 @@ export function Projects({ language }: { language: Language }) {
             aria-labelledby={`project-tab-${active}`}
             className="showcase-in grid items-center gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-12"
           >
-            <div ref={playerRef} className="relative aspect-video scroll-mt-24 overflow-hidden rounded-card bg-[var(--ink)] shadow-[0_40px_80px_-30px_rgb(11_23_43/0.8)]">
+            <div
+              ref={playerRef}
+              onTouchStart={(event) => {
+                touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+              }}
+              onTouchEnd={swipe}
+              className="relative aspect-video scroll-mt-24 overflow-hidden rounded-card bg-[var(--ink)] shadow-[0_40px_80px_-30px_rgb(11_23_43/0.8)]">
               {!project.videoUrl ? (
                 <a
                   href={openUrl(project)}
@@ -138,6 +195,22 @@ export function Projects({ language }: { language: Language }) {
                   </span>
                 </button>
               )}
+              {!playing
+                ? [
+                    { step: -1, label: copy.previous, side: 'left-2', Icon: CaretLeft },
+                    { step: 1, label: copy.next, side: 'right-2', Icon: CaretRight },
+                  ].map(({ step, label, side, Icon }) => (
+                    <button
+                      key={step}
+                      type="button"
+                      className={`absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-pill bg-white text-[var(--blue-deep)] shadow-[var(--shadow-lg)] lg:hidden ${side}`}
+                      onClick={() => move(step)}
+                      aria-label={label}
+                    >
+                      <Icon size={18} weight="bold" aria-hidden="true" />
+                    </button>
+                  ))
+                : null}
             </div>
 
             <div>
@@ -173,42 +246,6 @@ export function Projects({ language }: { language: Language }) {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-6" role="tablist" aria-label={copy.title} onKeyDown={handleKeys}>
-            {projects.map((item, index) => {
-              const selected = index === active
-              return (
-                <button
-                  key={item.title}
-                  id={`project-tab-${index}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="project-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => choose(index)}
-                  className={`group cursor-pointer text-left transition-opacity duration-300 ${selected ? '' : 'opacity-60 hover:opacity-100'}`}
-                >
-                  <span className="block h-1 overflow-hidden rounded-pill bg-white/25">
-                    {selected ? (
-                      <span
-                        className={`block h-full bg-white ${rotate ? 'progress' : ''}`}
-                        style={{ animationPlayState: hold || !visible ? 'paused' : 'running' }}
-                        onAnimationEnd={() => show((active + 1) % projects.length)}
-                      />
-                    ) : null}
-                  </span>
-                  <img
-                    src={item.image}
-                    alt=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="mt-3 aspect-video w-full rounded-inner object-cover object-center transition-transform duration-300 group-hover:-translate-y-1 max-sm:hidden"
-                  />
-                  <span className="mt-3 block text-sm leading-5 text-heading sm:text-base">{item.title}</span>
-                </button>
-              )
-            })}
-          </div>
         </div>
       </div>
     </section>
