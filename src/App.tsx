@@ -1,4 +1,5 @@
 import { Header } from './components/Header'
+import { ScrollTop } from './components/ScrollTop'
 import { translations } from './data/translations'
 import { usePreferences } from './hooks/usePreferences'
 import { useReveal } from './hooks/useReveal'
@@ -30,6 +31,7 @@ function App() {
         <Skills language={language} />
         <Contact language={language} />
       </main>
+      <ScrollTop label={translations[language].toTop} />
     </div>
   )
 }

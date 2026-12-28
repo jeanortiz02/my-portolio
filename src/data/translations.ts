@@ -1,6 +1,7 @@
 export const translations = {
   es: {
     skip: 'Saltar al contenido',
+    toTop: 'Volver arriba',
     nav: {
       label: 'Navegación principal',
       experience: 'Experiencia',
@@ -49,6 +50,7 @@ export const translations = {
   },
   en: {
     skip: 'Skip to content',
+    toTop: 'Back to top',
     nav: {
       label: 'Primary navigation',
       experience: 'Experience',

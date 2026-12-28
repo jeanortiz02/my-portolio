@@ -4,7 +4,6 @@ import logoWhite from '../assets/logo-white.svg'
 import logo from '../assets/logo.svg'
 import { portfolioLinks } from '../config/links'
 import { translations } from '../data/translations'
-import { useActiveSection } from '../hooks/useActiveSection'
 import type { Language } from '../types/portfolio'
 import { withTransition } from '../utils/withTransition'
 
@@ -19,8 +18,6 @@ const sections = ['experience', 'projects', 'contact'] as const
 
 export function Header({ language, onLanguageChange, theme, onThemeChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const active = useActiveSection(sections)
   const copy = translations[language]
 
   useEffect(() => {
@@ -32,19 +29,11 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [menuOpen])
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
   const links = sections.map((section) => (
     <a
       key={section}
       href={`#${section}`}
       className="nav-link"
-      aria-current={active === section ? 'location' : undefined}
       onClick={() => setMenuOpen(false)}
     >
       {copy.nav[section]}
@@ -52,11 +41,9 @@ export function Header({ language, onLanguageChange, theme, onThemeChange }: Hea
   ))
 
   return (
-    <header className="panel-wrap sticky top-0 z-50 pt-3">
+    <header className="panel-wrap relative z-50 pt-3">
       <div
-        className={`panel relative flex items-center justify-between gap-3 rounded-pill border py-2 transition-all duration-500 ease-smooth ${
-          scrolled ? 'glass px-3' : 'inset border-transparent'
-        }`}
+        className="panel inset relative flex items-center justify-between gap-3 py-2"
       >
         <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-heading" aria-label="Jean Carlos Ortiz">
           <img src={theme === 'dark' ? logoWhite : logo} alt="" width="42" height="33" />
