@@ -11,22 +11,23 @@ function App() {
   const { language, setLanguage, theme, toggleTheme } = usePreferences()
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-x-clip pb-12">
       <a className="skip-link" href="#main-content">
         {translations[language].skip}
       </a>
-      <div className="ambient-background" aria-hidden="true" />
       <Header
         language={language}
         onLanguageChange={setLanguage}
         theme={theme}
         onThemeChange={toggleTheme}
       />
-      <Hero language={language} />
-      <Projects language={language} />
-      <Skills language={language} />
-      <ExperienceSection language={language} />
-      <Contact language={language} />
+      <main id="main-content" tabIndex={-1}>
+        <Hero language={language} />
+        <ExperienceSection language={language} />
+        <Projects language={language} />
+        <Skills language={language} />
+        <Contact language={language} />
+      </main>
     </div>
   )
 }

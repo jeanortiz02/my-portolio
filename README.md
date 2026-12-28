@@ -2,14 +2,15 @@
 
 Landing page profesional para presentar mi perfil, proyectos, habilidades técnicas, experiencia y formación como desarrollador Full-Stack.
 
-La interfaz está disponible en inglés y español, utiliza el modo oscuro como tema inicial y se adapta a dispositivos móviles y pantallas de escritorio.
+La interfaz está disponible en inglés y español, utiliza el modo claro como tema inicial y se adapta a dispositivos móviles y pantallas de escritorio.
 
 ## Características
 
 - Contenido bilingüe con cambio de idioma persistente.
 - Temas claro y oscuro con preferencia guardada en el navegador.
 - Diseño responsive basado en componentes reutilizables.
-- Proyectos, habilidades, experiencia y educación administrados desde archivos de datos.
+- Narrativa orientada a reclutamiento: experiencia, educación, proyectos, stack y contacto.
+- Experiencia, educación, proyectos y habilidades administrados desde archivos de datos.
 - Contactos mediante iconos para correo, WhatsApp, GitHub y LinkedIn.
 - Botón configurable para enlazar un CV externo.
 - Navegación accesible, estados de foco y soporte para movimiento reducido.
@@ -20,7 +21,7 @@ La interfaz está disponible en inglés y español, utiliza el modo oscuro como 
 - Vite 8
 - Tailwind CSS 4
 - Phosphor Icons
-- Hanken Grotesk y JetBrains Mono
+- Helvetica y Figtree (Google Fonts), según `docs/design-system/`
 - ESLint
 
 ## Requisitos
@@ -68,10 +69,10 @@ src/
 
 ## Personalización
 
-- Perfil, proyectos, habilidades, experiencia y formación: `src/data/portfolio.ts`.
+- Experiencia, educación, proyectos y habilidades: `src/data/portfolio.ts`.
 - Textos en inglés y español: `src/data/translations.ts`.
 - Contactos sociales: `src/components/ContactLinks.tsx`.
-- Fotografía profesional: `src/assets/jean-carlos-ortiz-portrait.png`.
+- Fotografía profesional: `src/assets/jean-carlos-ortiz.jpg`.
 - Preferencias iniciales de idioma y tema: `src/hooks/usePreferences.ts`.
 
 ### Enlace del CV

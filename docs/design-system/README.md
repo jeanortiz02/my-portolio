@@ -31,6 +31,11 @@ Sistema visual extraído de [jeancarlosortiz.com](https://jeancarlosortiz.com/) 
 - Escala: `radius-sm` 12, `radius-md` 20, `radius-card` 28, `radius-panel` 40, `radius-hero-panel` 56 y `radius-pill`.
 - Contenido centrado en unos 1000px, secciones con `space-7` de relleno y mucho aire.
 
+## Composición
+
+- No meter todo en tarjetas. La jerarquía se construye con tipografía, espacio en blanco y líneas finas.
+- Las cajas y el vidrio se reservan para navegación, menús, una banda destacada y el cierre. Los componentes de tarjeta son opcionales, no la base del layout.
+
 ## Profundidad
 
 - Sombras ligeras, teñidas de `ink`, en dos capas: `shadow-sm` en reposo, `shadow-md` en tarjetas y vidrio, `shadow-lg` al pasar el cursor. `shadow-blue` solo en el botón primario y el icono.

@@ -4,28 +4,16 @@ import { projects } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
-interface ProjectsProps {
-  language: Language
-}
+const tones = ['blue', 'slate', 'mist'] as const
 
-export function Projects({ language }: ProjectsProps) {
-  const copy = translations[language].projects
-
+export function Projects({ language }: { language: Language }) {
   return (
-    <section id="projects" className="scroll-mt-24 px-4 py-14 sm:px-8 sm:py-20 lg:py-14">
-      <div className="mx-auto max-w-272">
-        <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} className="mb-9" />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              language={language}
-              demoLabel={copy.demo}
-              codeLabel={copy.code}
-            />
-          ))}
-        </div>
+    <section id="projects" className="section" aria-labelledby="projects-title">
+      <SectionHeading id="projects-title" title={translations[language].projects.title} />
+      <div className="grid gap-x-7 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.title} project={project} language={language} tone={tones[index % tones.length]} />
+        ))}
       </div>
     </section>
   )

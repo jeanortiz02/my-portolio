@@ -1,34 +1,46 @@
+import { useState } from 'react'
+import { Check, Copy, PaperPlaneTilt } from '@phosphor-icons/react'
 import { ContactLinks } from '../components/ContactLinks'
+import { contactEmail } from '../config/links'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
-interface ContactProps {
-  language: Language
-}
-
-export function Contact({ language }: ContactProps) {
+export function Contact({ language }: { language: Language }) {
   const copy = translations[language].contact
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail)
+      setStatus('copied')
+    } catch {
+      setStatus('failed')
+    }
+    window.setTimeout(() => setStatus('idle'), 2500)
+  }
+
+  const copyLabel = { idle: copy.copy, copied: copy.copied, failed: copy.copyFailed }[status]
 
   return (
-    <footer id="contact" className="scroll-mt-24 px-4 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:pt-14">
-      <div className="contact-panel relative mx-auto max-w-272 overflow-hidden rounded-[1.75rem] border border-white/10 px-6 py-12 text-center text-white shadow-[0_28px_70px_-28px_rgba(0,0,0,0.7)] sm:px-10 sm:py-20">
-        <div className="contact-glow" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-2xl flex-col items-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-[11px] text-zinc-200">
-            <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-5 max-w-lg font-display text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">{copy.title}</h2>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">{copy.description}</p>
-          <div className="mt-8">
-            <ContactLinks inverse />
-          </div>
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      <div className="cta grid justify-items-center gap-5 rounded-hero px-6 py-16 text-center sm:py-20">
+        <h2 id="contact-title" className="section-title cta-title">
+          {copy.title}
+        </h2>
+        <p className="max-w-sm text-lg leading-8 text-muted">{copy.description}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href={`mailto:${contactEmail}`} className="btn btn-primary">
+            <PaperPlaneTilt size={18} aria-hidden="true" />
+            {copy.write}
+          </a>
+          <button type="button" className="btn btn-soft" onClick={copyEmail}>
+            {status === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+            <span aria-live="polite">{copyLabel}</span>
+          </button>
         </div>
-
-        <div className="relative mt-12 flex items-center justify-center border-t border-white/10 pt-5 text-center font-mono text-[10px] text-zinc-400">
-          <p>© {new Date().getFullYear()} Jean Carlos Ortiz · {copy.rights}</p>
-        </div>
+        <ContactLinks />
       </div>
-    </footer>
+      <footer className="pt-10 text-center text-sm text-muted">© {new Date().getFullYear()} Jean Carlos Ortiz</footer>
+    </section>
   )
 }

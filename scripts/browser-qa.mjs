@@ -107,6 +107,7 @@ try {
     deviceScaleFactor: 1,
     mobile: false,
   })
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await send('Page.navigate', { url: 'http://localhost:4173/' })
   await new Promise((resolvePromise) => setTimeout(resolvePromise, 650))
   await evaluate('document.fonts.ready')
@@ -122,16 +123,20 @@ try {
     updatedEmailPresent: Boolean(document.querySelector('#contact a[href="mailto:hello@jeancarlosortiz.com"]')),
     phoneLinkPresent: Boolean(document.querySelector('#contact a[href^="tel:"]')),
     heroContactButtonPresent: Boolean(document.querySelector('#home a[href="#contact"]')),
+    experienceEntries: document.querySelectorAll('#experience ol h3').length,
+    courseCount: document.querySelectorAll('#experience ul.flex li').length,
+    brokenImages: [...document.images].filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src),
     portrait: {
       source: document.querySelector('#home img')?.getAttribute('src'),
       loaded: document.querySelector('#home img')?.complete,
       naturalWidth: document.querySelector('#home img')?.naturalWidth,
       alt: document.querySelector('#home img')?.getAttribute('alt'),
     },
-    backendIncludesEntityFramework: [...document.querySelectorAll('#skills li')].some((item) => item.textContent?.trim() === 'Entity Framework Core'),
+    backendIncludesEntityFramework: document.querySelector('#skills')?.textContent?.includes('Entity Framework Core'),
+    skillGroups: document.querySelectorAll('#skills button[aria-expanded]').length,
+    skillsClosedByDefault: [...document.querySelectorAll('#skills button[aria-expanded]')].every((button) => button.getAttribute('aria-expanded') === 'false'),
     removedFooterCopyVisible: document.body.innerText.includes('Diseñado y construido con intención.'),
     heroDescription: document.querySelector('#home p.mt-6')?.textContent?.trim(),
-    heroEmphasisCount: document.querySelectorAll('#home p.mt-6 strong').length,
     cvControl: {
       found: Boolean(document.querySelector('[data-cv-control]')),
       element: document.querySelector('[data-cv-control]')?.tagName,
@@ -139,40 +144,41 @@ try {
       disabled: document.querySelector('[data-cv-control]')?.hasAttribute('disabled'),
       href: document.querySelector('[data-cv-control]')?.getAttribute('href'),
     },
-    educationPeriodColors: [...document.querySelectorAll('[data-education-period]')].map((item) => getComputedStyle(item).color),
   })`)
 
   await new Promise((resolvePromise) => setTimeout(resolvePromise, 350))
 
-  const darkScreenshot = await send('Page.captureScreenshot', {
+  const initialScreenshot = await send('Page.captureScreenshot', {
     format: 'png',
     captureBeyondViewport: true,
     fromSurface: true,
   })
-  const darkPath = join(qaDirectory, 'implementation-desktop-dark-full.png')
-  await writeFile(darkPath, Buffer.from(darkScreenshot.data, 'base64'))
+  const initialPath = join(qaDirectory, 'implementation-desktop-light-full.png')
+  await writeFile(initialPath, Buffer.from(initialScreenshot.data, 'base64'))
 
   await evaluate(`document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('#skills')?.scrollIntoView({ block: 'center' })`)
-  const darkSkillsScreenshot = await send('Page.captureScreenshot', {
+  const initialSkillsScreenshot = await send('Page.captureScreenshot', {
     format: 'png',
     captureBeyondViewport: false,
     fromSurface: true,
   })
-  const darkSkillsPath = join(qaDirectory, 'implementation-desktop-dark-skills.png')
-  await writeFile(darkSkillsPath, Buffer.from(darkSkillsScreenshot.data, 'base64'))
+  const initialSkillsPath = join(qaDirectory, 'implementation-desktop-light-skills.png')
+  await writeFile(initialSkillsPath, Buffer.from(initialSkillsScreenshot.data, 'base64'))
   await evaluate(`window.scrollTo(0, 0)`)
+
+  await evaluate(`document.querySelector('#skills button[aria-expanded]')?.click()`)
+  const skillToggle = await evaluate(`document.querySelector('#skills button[aria-expanded]')?.getAttribute('aria-expanded')`)
 
   await evaluate(`document.querySelector('[aria-label="Cambiar a español"]')?.click()`)
   const languageToggle = await evaluate(`({
     language: document.documentElement.lang,
     projectsHeading: document.querySelector('#projects h2')?.textContent,
     heroDescription: document.querySelector('#home p.mt-6')?.textContent?.trim(),
-    heroEmphasisCount: document.querySelectorAll('#home p.mt-6 strong').length,
     cvLabel: document.querySelector('[data-cv-control]')?.textContent?.trim(),
   })`)
 
-  await evaluate(`document.querySelector('[aria-label="Activar modo claro"]')?.click()`)
-  const lightModeToggle = await evaluate(`({
+  await evaluate(`document.querySelector('[aria-label="Activar modo oscuro"]')?.click()`)
+  const darkModeToggle = await evaluate(`({
     darkMode: document.documentElement.classList.contains('dark'),
     savedTheme: localStorage.getItem('portfolio-theme'),
   })`)
@@ -184,7 +190,7 @@ try {
     captureBeyondViewport: true,
     fromSurface: true,
   })
-  const desktopPath = join(qaDirectory, 'implementation-desktop-light-full.png')
+  const desktopPath = join(qaDirectory, 'implementation-desktop-dark-full.png')
   await writeFile(desktopPath, Buffer.from(desktopScreenshot.data, 'base64'))
 
   await send('Emulation.setDeviceMetricsOverride', {
@@ -199,7 +205,7 @@ try {
 
   const mobileInitial = await evaluate(`({
     horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    desktopNavDisplay: getComputedStyle(document.querySelector('nav[aria-label="Primary navigation"]')).display,
+    desktopNavDisplay: getComputedStyle(document.querySelector('header nav:not(#mobile-navigation)')).display,
     menuButtonVisible: getComputedStyle(document.querySelector('[aria-controls="mobile-navigation"]')).display !== 'none',
   })`)
 
@@ -208,7 +214,7 @@ try {
     captureBeyondViewport: false,
     fromSurface: true,
   })
-  const mobileTopPath = join(qaDirectory, 'implementation-mobile-light-top.png')
+  const mobileTopPath = join(qaDirectory, 'implementation-mobile-dark-top.png')
   await writeFile(mobileTopPath, Buffer.from(mobileTopScreenshot.data, 'base64'))
 
   await evaluate(`document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('#skills')?.scrollIntoView({ block: 'start' })`)
@@ -218,7 +224,7 @@ try {
     captureBeyondViewport: false,
     fromSurface: true,
   })
-  const mobileSkillsPath = join(qaDirectory, 'implementation-mobile-light-skills.png')
+  const mobileSkillsPath = join(qaDirectory, 'implementation-mobile-dark-skills.png')
   await writeFile(mobileSkillsPath, Buffer.from(mobileSkillsScreenshot.data, 'base64'))
 
   await evaluate(`window.scrollTo(0, 0)`)
@@ -234,18 +240,19 @@ try {
     captureBeyondViewport: true,
     fromSurface: true,
   })
-  const mobilePath = join(qaDirectory, 'implementation-mobile-light-menu.png')
+  const mobilePath = join(qaDirectory, 'implementation-mobile-dark-menu.png')
   await writeFile(mobilePath, Buffer.from(mobileScreenshot.data, 'base64'))
 
   const results = {
     viewport: { desktop: '1280x800', mobile: '390x844', deviceScaleFactor: 1 },
     desktopInitial,
+    skillToggle,
     languageToggle,
-    lightModeToggle,
+    darkModeToggle,
     mobileInitial,
     mobileMenu,
     consoleErrors,
-    screenshots: { desktopPath, darkPath, darkSkillsPath, mobileTopPath, mobileSkillsPath, mobilePath },
+    screenshots: { desktopPath, initialPath, initialSkillsPath, mobileTopPath, mobileSkillsPath, mobilePath },
   }
 
   await writeFile(join(qaDirectory, 'browser-qa.json'), `${JSON.stringify(results, null, 2)}\n`)

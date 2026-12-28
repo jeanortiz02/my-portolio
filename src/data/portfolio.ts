@@ -1,45 +1,38 @@
 import type { Education, Experience, Project, SkillGroup } from '../types/portfolio'
 
+const thumbnail = (id: string, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`
+
 export const projects: Project[] = [
   {
     title: 'Teslo Shop',
-    wordmark: 'Teslo Shop',
-    eyebrow: 'E-Commerce Platform',
-    version: 'v2.4 / Production',
-    accent: 'emerald',
     description: {
-      es: 'E-commerce completo con inventario, pagos vía PayPal, autenticación segura, roles administrativos y panel de control.',
-      en: 'Complete e-commerce platform with inventory, PayPal payments, secure authentication, admin roles, and a management dashboard.',
+      es: 'Una tienda en línea con inventario, pagos por PayPal y panel de administración.',
+      en: 'An online store with inventory, PayPal payments and an admin panel.',
     },
-    stack: ['Next.js', 'React', 'PostgreSQL', 'Prisma', 'PayPal', 'Tailwind'],
+    stack: ['Next.js', 'PostgreSQL', 'Prisma', 'PayPal'],
+    image: thumbnail('9rvSCjKEbZk'),
     demoUrl: 'https://www.youtube.com/watch?v=9rvSCjKEbZk',
     codeUrl: 'https://github.com/jeanortiz02/teslo-shop',
   },
   {
-    title: 'UpTask - Project Manager',
-    wordmark: 'UpTask',
-    eyebrow: 'Management & Tasks',
-    version: 'Team Collaboration',
-    accent: 'blue',
+    title: 'UpTask',
     description: {
-      es: 'Aplicación colaborativa para gestionar proyectos, tareas, estados, permisos de miembros y autenticación basada en JWT.',
-      en: 'Collaborative app for managing projects, tasks, statuses, member permissions, and JWT-based authentication.',
+      es: 'Para organizar proyectos y tareas en equipo, con usuarios y permisos.',
+      en: 'For organizing projects and tasks as a team, with users and permissions.',
     },
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'REST API'],
+    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
+    image: thumbnail('clFrJqN2L3M'),
     demoUrl: 'https://www.youtube.com/watch?v=clFrJqN2L3M',
     codeUrl: 'https://github.com/jeanortiz02/uptask-mern',
   },
   {
     title: 'Quiosco de Pedidos',
-    wordmark: 'Quiosco App',
-    eyebrow: 'Point of Sale (POS)',
-    version: 'Live Order Kitchen',
-    accent: 'amber',
     description: {
-      es: 'Sistema reactivo de órdenes con pedidos táctiles, vista de cocina sincronizada y control dinámico de inventario.',
-      en: 'Reactive ordering system with a touch-friendly flow, synchronized kitchen display, and dynamic inventory control.',
+      es: 'Pedidos para un quiosco: el cliente pide y la cocina lo ve.',
+      en: 'Kiosk ordering: the customer orders and the kitchen sees it.',
     },
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'SWR / State'],
+    stack: ['Next.js', 'TypeScript', 'MongoDB'],
+    image: thumbnail('42nZ3We3ftU', 'hqdefault'),
     demoUrl: 'https://www.youtube.com/watch?v=42nZ3We3ftU',
     codeUrl: 'https://github.com/jeanortiz02/quiosco-next',
   },
@@ -48,12 +41,10 @@ export const projects: Project[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: { es: 'Desarrollo Frontend', en: 'Frontend Development' },
-    accent: 'cyan',
     skills: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Zustand', 'React Hook Form', 'Zod'],
   },
   {
     title: { es: 'Backend & APIs', en: 'Backend & APIs' },
-    accent: 'emerald',
     skills: [
       'Node.js',
       'Express.js',
@@ -67,22 +58,18 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: { es: 'Bases de Datos', en: 'Databases' },
-    accent: 'indigo',
     skills: ['PostgreSQL', 'SQL Server', 'MongoDB', { es: 'Modelado Relacional', en: 'Relational Modeling' }],
   },
   {
     title: { es: 'Herramientas & DevOps', en: 'Tools & DevOps' },
-    accent: 'orange',
     skills: ['Git & GitHub', 'Docker', 'Visual Studio', 'VS Code', 'N8N Automation'],
   },
   {
     title: { es: 'UI/UX & Diseño', en: 'UI/UX & Design' },
-    accent: 'pink',
     skills: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Design Systems'],
   },
   {
     title: { es: 'Soporte & Infraestructura TI', en: 'IT Support & Infrastructure' },
-    accent: 'violet',
     skills: [
       { es: 'Soporte Técnico', en: 'Technical Support' },
       'Troubleshooting',
@@ -102,6 +89,7 @@ export const experiences: Experience[] = [
     company: 'Instituto de Innovación en Biotecnología e Industria (IIBI)',
     period: { es: 'Oct 2021 — Presente', en: 'Oct 2021 — Present' },
     location: { es: 'Santo Domingo, RD', en: 'Santo Domingo, DR' },
+    summary: { es: 'Sigo ahí, resolviendo problemas todos los días.', en: 'I am still there, solving problems every day.' },
     highlights: {
       es: [
         'Soporte técnico a usuarios, hardware, software, conectividad y sistemas.',
@@ -123,6 +111,7 @@ export const experiences: Experience[] = [
     company: 'Freelance',
     period: { es: '2021 — Presente', en: '2021 — Present' },
     location: { es: 'Remoto / Internacional', en: 'Remote / International' },
+    summary: { es: 'Por eso me fijo tanto en cómo se ve lo que programo.', en: 'That is why I care so much about how what I code looks.' },
     highlights: {
       es: [
         'Diseño de campañas, contenido digital y piezas institucionales para marcas globales.',

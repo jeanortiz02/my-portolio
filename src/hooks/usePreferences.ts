@@ -10,7 +10,7 @@ const getInitialTheme = (): Theme => {
     return savedTheme
   }
 
-  return 'dark'
+  return 'light'
 }
 
 const getInitialLanguage = (): Language => {
@@ -33,7 +33,7 @@ export function usePreferences() {
     root.style.colorScheme = theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0b0c0e' : '#f4f7fa')
+      ?.setAttribute('content', theme === 'dark' ? '#0b172b' : '#ffffff')
     window.localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 

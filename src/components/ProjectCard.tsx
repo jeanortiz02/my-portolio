@@ -1,73 +1,61 @@
-import { ArrowUpRight } from '@phosphor-icons/react'
+import { ArrowUpRight, Play } from '@phosphor-icons/react'
+import { translations } from '../data/translations'
 import type { Language, Project } from '../types/portfolio'
-
-const accentStyles = {
-  emerald: 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.55)]',
-  blue: 'bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.55)]',
-  amber: 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.55)]',
-}
 
 interface ProjectCardProps {
   project: Project
   language: Language
-  demoLabel: string
-  codeLabel: string
+  tone: 'blue' | 'slate' | 'mist'
 }
 
-export function ProjectCard({ project, language, demoLabel, codeLabel }: ProjectCardProps) {
-  const [firstWord, ...rest] = project.wordmark.toUpperCase().split(' ')
+export function ProjectCard({ project, language, tone }: ProjectCardProps) {
+  const copy = translations[language].projects
 
   return (
-    <article className="project-card group flex h-full flex-col rounded-3xl border border-white/75 p-4 shadow-[0_14px_40px_-24px_rgba(24,24,27,0.28)] transition duration-300 hover:-translate-y-1 hover:border-white dark:border-white/10 dark:hover:border-white/20 sm:p-5">
-      <div className="project-visual flex h-44 flex-col justify-between rounded-2xl border border-white/80 p-4 shadow-inner dark:border-white/8">
-        <div className="flex items-center justify-between gap-3">
-          <span className="truncate rounded-md border border-black/5 bg-white/75 px-2 py-1 font-mono text-[10px] text-zinc-600 shadow-sm dark:border-white/8 dark:bg-zinc-950/60 dark:text-zinc-300">
-            {project.eyebrow}
-          </span>
-          <span className={`size-2 shrink-0 rounded-full ${accentStyles[project.accent]}`} aria-hidden="true" />
-        </div>
-        <p className="text-center font-display text-xl font-semibold tracking-tighter text-zinc-950 dark:text-zinc-100">
-          {firstWord}{' '}
-          {rest.length ? <span className="font-normal text-zinc-400">{rest.join(' ')}</span> : null}
-        </p>
-        <span className="text-right font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{project.version}</span>
-      </div>
-
-      <div className="flex flex-1 flex-col pt-5">
-        <h3 className="font-display text-lg font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white">{project.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{project.description[language]}</p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((technology) => (
-            <span
-              key={technology}
-              className="rounded-md border border-black/7 bg-white/70 px-2 py-1 font-mono text-[10px] leading-4 text-zinc-700 dark:border-white/10 dark:bg-white/6 dark:text-zinc-300"
-            >
-              {technology}
+    <article className="reveal group flex flex-col">
+      <a
+        href={project.demoUrl}
+        target="_blank"
+        rel="noreferrer"
+        className={`project-stage project-${tone} block`}
+        aria-label={`${copy.demo}: ${project.title}`}
+      >
+        <span className="relative block aspect-video overflow-hidden rounded-inner bg-[var(--ink)] shadow-[0_18px_36px_-14px_rgb(11_23_43/0.5)]">
+          <img
+            src={project.image}
+            alt={`${copy.imageAlt} ${project.title}`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute inset-0 flex items-center justify-center bg-[rgb(11_23_43/0.35)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+            <span className="glass flex size-14 items-center justify-center rounded-pill text-white">
+              <Play size={20} weight="fill" aria-hidden="true" />
             </span>
-          ))}
-        </div>
-      </div>
+          </span>
+        </span>
+      </a>
 
-      <div className="mt-5 grid grid-cols-2 gap-2 border-t border-black/6 pt-4 dark:border-white/8">
-        <a
-          href={project.demoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-950 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100"
-        >
-          {demoLabel}
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
-        <a
-          href={project.codeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-black/6 bg-white/60 px-3 py-2.5 text-xs font-medium text-zinc-700 transition hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
-        >
-          {codeLabel}
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+      <h3 className="mt-5 text-2xl font-medium tracking-tight text-heading">{project.title}</h3>
+      <p className="mt-2 leading-7 text-body">{project.description[language]}</p>
+      <p className="mt-2 text-sm text-muted">{project.stack.join(' · ')}</p>
+
+      <div className="mt-auto flex gap-5 pt-4">
+        {[
+          { href: project.demoUrl, label: copy.demo },
+          { href: project.codeUrl, label: copy.code },
+        ].map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline"
+          >
+            {link.label}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </article>
   )

@@ -19,13 +19,13 @@ No hay pruebas unitarias. Antes de entregar: `lint`, `build` y `qa:browser`.
 
 ## Estructura
 
-- `src/sections/`: secciones de la página (Hero, Projects, Skills, Experience, Contact), montadas en `src/App.tsx`.
+- `src/sections/`: la página cuenta una historia para quien quiera contratar, en este orden: Hero, Experience (experiencia, educación y cursos), Projects, Skills, Contact (`src/App.tsx`).
 - `src/components/`: piezas reutilizables.
-- `src/data/portfolio.ts`: proyectos, habilidades, experiencia, educación y cursos.
+- `src/data/portfolio.ts`: experiencia, educación, cursos, proyectos y habilidades.
 - `src/data/translations.ts`: textos de interfaz en `es` y `en`.
 - `src/config/links.ts`: enlace del CV.
 - `src/hooks/usePreferences.ts`: tema e idioma, guardados en `localStorage`.
-- `src/index.css`: estilos globales y clases de superficie.
+- `src/index.css`: importa los tokens del design system; define colores semánticos para claro/oscuro y clases compartidas.
 
 ## Convenciones
 
@@ -45,6 +45,12 @@ La referencia visual es [docs/design-system/](docs/design-system/README.md), ext
 - Componentes de ejemplo en `docs/design-system/components/`; galería local en `docs/design-system/index.html`.
 - No inventar colores, radios ni tamaños fuera de los tokens.
 
-**Estado actual:** el código de `src/` todavía **no** sigue este design system. Usa un estilo anterior (grises zinc, efecto vidrio, Hanken Grotesk y JetBrains Mono, tema oscuro por defecto), descrito en `.codex/DESIGN.md`. Para UI nueva o rediseños manda `docs/design-system/`. No migrar código existente sin que se pida.
+**Estado actual:** `src/` sigue este design system. El tema claro es el inicial; el oscuro es una extensión definida solo en `src/index.css` (el design system no tiene tokens oscuros). El idioma inicial es inglés.
 
-El design system define solo tema claro.
+**Layout:** no meter todo en tarjetas. Organizar con tipografía, espacio y líneas finas; reservar cajas y vidrio para lo que lo necesite (navegación, menú, cierre).
+
+**Para reclutadores:** experiencia, educación (dónde estudió) y cursos deben verse en la página.
+
+**Textos:** pocos y en primera persona, como hablaría Jean Carlos. Frases cortas y concretas; sin eslóganes ni frases de relleno.
+
+Las miniaturas de proyectos se cargan desde `i.ytimg.com` (los videos de demo).
