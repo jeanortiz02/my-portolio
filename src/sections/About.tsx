@@ -55,14 +55,6 @@ export function About({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="section text-center" aria-labelledby="award-title">
-        <SectionHeading id="award-title" title={copy.award.title} />
-        <figure data-reveal>
-          <img src={award} alt={copy.award.alt} width="1600" height="901" loading="lazy" className="w-full rounded-panel" />
-          <figcaption className="mt-4 text-muted">{copy.award.text}</figcaption>
-        </figure>
-      </section>
-
       <section className="section text-center" aria-labelledby="outside-title">
         <SectionHeading id="outside-title" title={copy.outside.title} />
         <p data-reveal className="mx-auto -mt-4 mb-14 max-w-xl text-lg leading-8 text-body">{copy.outside.text}</p>
@@ -84,6 +76,20 @@ export function About({ language }: { language: Language }) {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="section text-center" aria-labelledby="award-title">
+        <SectionHeading id="award-title" title={copy.award.title} />
+        <p data-reveal className="mx-auto -mt-4 mb-14 max-w-2xl text-lg leading-8 text-body">{copy.award.text}</p>
+        <img
+          data-reveal
+          src={award}
+          alt={copy.award.alt}
+          width="1600"
+          height="901"
+          loading="lazy"
+          className="w-full rounded-panel"
+        />
       </section>
     </>
   )

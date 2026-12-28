@@ -61,7 +61,7 @@ export const translations = {
       projects: 'Ver proyectos',
       award: {
         title: 'Colaborador del año',
-        text: 'En ADOSE me reconocieron como colaborador del año.',
+        text: 'La Asociación Dominicana del Sureste de los Adventistas del Séptimo Día me reconoció por coordinar con éxito, como voluntario, el equipo de comunicación desde la dirección de marketing. También automaticé procesos del equipo y coordiné el trabajo en masa de sus unidades: fotografía, diseño, community managers y videógrafos.',
         alt: 'Jean Carlos con su reconocimiento de colaborador del año, junto a dos compañeros',
       },
       outside: {
@@ -145,7 +145,7 @@ export const translations = {
       projects: 'See my work',
       award: {
         title: 'Collaborator of the year',
-        text: 'ADOSE recognized me as collaborator of the year.',
+        text: 'The Southeast Dominican Association of Seventh-day Adventists recognized me for successfully leading the communication team from the marketing department, as a volunteer. I also automated team processes and coordinated high-volume work across its units: photography, design, community managers and videographers.',
         alt: 'Jean Carlos holding his collaborator of the year award, next to two colleagues',
       },
       outside: {
