@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowUpRight, GithubLogo, Pause, Play } from '@phosphor-icons/react'
+import { ArrowUpRight, GithubLogo, Pause, Play, X } from '@phosphor-icons/react'
 import { projects } from '../data/portfolio'
 import { translations } from '../data/translations'
-import type { Language } from '../types/portfolio'
+import type { Language, Project } from '../types/portfolio'
 
-const videoId = (url: string) => new URL(url).searchParams.get('v')
+const videoId = (url = '') => (url ? new URL(url).searchParams.get('v') : '')
+
+// Con cuenta de prueba, la app abre su login ya rellenado. Lo que va tras "#" no viaja al servidor.
+const openUrl = ({ liveUrl, demoAccess, loginPath = '/login' }: Project) =>
+  demoAccess ? `${new URL(loginPath, liveUrl)}#${new URLSearchParams(demoAccess)}` : liveUrl
 
 export function Projects({ language }: { language: Language }) {
   const copy = translations[language].projects
@@ -16,6 +20,7 @@ export function Projects({ language }: { language: Language }) {
   const [hold, setHold] = useState(false)
   const [visible, setVisible] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
+  const playerRef = useRef<HTMLDivElement>(null)
   const project = projects[active]
 
   useEffect(() => {
@@ -37,6 +42,13 @@ export function Projects({ language }: { language: Language }) {
     setRotate(false)
   }
 
+  // El video se reproduce en la propia página; en móvil se desplaza hasta él.
+  const togglePlay = () => {
+    setRotate(false)
+    setPlaying(!playing)
+    if (!playing) playerRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }
+
   const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
     if (!step) return
@@ -50,18 +62,18 @@ export function Projects({ language }: { language: Language }) {
     <section
       id="projects"
       ref={sectionRef}
-      className="panel-wrap mt-24 sm:mt-36"
+      className="mt-24 sm:mt-36"
       aria-labelledby="projects-title"
     >
       <div
         data-reveal
-        className="showcase panel inset rounded-panel py-14 sm:py-20"
+        className="showcase py-16 sm:py-24"
         onPointerEnter={(event) => event.pointerType === 'mouse' && setHold(true)}
         onPointerLeave={() => setHold(false)}
         onFocus={() => setHold(true)}
         onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setHold(false)}
       >
-        <div>
+        <div className="shell">
           <div className="mb-10 flex items-end justify-between gap-4">
             <h2 id="projects-title" className="section-title">
               {copy.title}
@@ -83,10 +95,24 @@ export function Projects({ language }: { language: Language }) {
             aria-labelledby={`project-tab-${active}`}
             className="showcase-in grid items-center gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-12"
           >
-            <div className="relative aspect-video overflow-hidden rounded-card bg-[var(--ink)] shadow-[0_40px_80px_-30px_rgb(11_23_43/0.8)]">
-              {playing ? (
+            <div ref={playerRef} className="relative aspect-video scroll-mt-24 overflow-hidden rounded-card bg-[var(--ink)] shadow-[0_40px_80px_-30px_rgb(11_23_43/0.8)]">
+              {!project.videoUrl ? (
+                <a
+                  href={openUrl(project)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group block size-full"
+                  aria-label={`${copy.live}: ${project.title}`}
+                >
+                  <img
+                    src={project.image}
+                    alt={`${copy.imageAlt} ${project.title}`}
+                    className="size-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+                  />
+                </a>
+              ) : playing ? (
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${videoId(project.demoUrl)}?autoplay=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${videoId(project.videoUrl)}?autoplay=1&rel=0`}
                   title={`${copy.demo}: ${project.title}`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -96,10 +122,7 @@ export function Projects({ language }: { language: Language }) {
                 <button
                   type="button"
                   className="group relative size-full cursor-pointer"
-                  onClick={() => {
-                    setPlaying(true)
-                    setRotate(false)
-                  }}
+                  onClick={togglePlay}
                   aria-label={`${copy.demo}: ${project.title}`}
                 >
                   <img
@@ -128,19 +151,29 @@ export function Projects({ language }: { language: Language }) {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  {copy.demo}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-                <a href={project.codeUrl} target="_blank" rel="noreferrer" className="btn btn-soft">
-                  <GithubLogo size={18} aria-hidden="true" />
-                  {copy.code}
-                </a>
+                {project.liveUrl ? (
+                  <a href={openUrl(project)} target="_blank" rel="noreferrer" className="btn btn-primary">
+                    {copy.live}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ) : null}
+                {project.videoUrl ? (
+                  <button type="button" className="btn btn-primary" onClick={togglePlay}>
+                    {playing ? copy.close : copy.demo}
+                    {playing ? <X size={16} aria-hidden="true" /> : <Play size={14} weight="fill" aria-hidden="true" />}
+                  </button>
+                ) : null}
+                {project.codeUrl ? (
+                  <a href={project.codeUrl} target="_blank" rel="noreferrer" className="btn btn-soft">
+                    <GithubLogo size={18} aria-hidden="true" />
+                    {copy.code}
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-6" role="tablist" aria-label={copy.title} onKeyDown={handleKeys}>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-6" role="tablist" aria-label={copy.title} onKeyDown={handleKeys}>
             {projects.map((item, index) => {
               const selected = index === active
               return (
@@ -169,7 +202,7 @@ export function Projects({ language }: { language: Language }) {
                     alt=""
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="mt-3 aspect-video w-full rounded-inner object-cover transition-transform duration-300 group-hover:-translate-y-1 max-sm:hidden"
+                    className="mt-3 aspect-video w-full rounded-inner object-cover object-center transition-transform duration-300 group-hover:-translate-y-1 max-sm:hidden"
                   />
                   <span className="mt-3 block text-sm leading-5 text-heading sm:text-base">{item.title}</span>
                 </button>

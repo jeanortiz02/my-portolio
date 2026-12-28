@@ -1,8 +1,33 @@
+import personalOs from '../assets/personal-os.png'
+import tecnoFurniture from '../assets/tecnofurniture.png'
 import type { Education, Experience, Project, SkillGroup } from '../types/portfolio'
 
-const thumbnail = (id: string, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`
+const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
 export const projects: Project[] = [
+  {
+    title: 'Personal OS',
+    description: {
+      es: 'Un sistema con todo centralizado: proyectos, hábitos, tareas diarias, cuidado del vehículo y la vida en pareja. Está en producción.',
+      en: 'One system with everything in one place: projects, habits, daily tasks, vehicle care and life as a couple. Live in production.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Drizzle', 'Neon', 'Better Auth'],
+    image: personalOs,
+    liveUrl: 'https://personal-os-one-rosy.vercel.app/',
+    demoAccess: { email: 'test.local@local.com', password: 'temporal12345678910' },
+  },
+  {
+    title: 'TecnoFurniture',
+    description: {
+      es: 'Para asistir la producción de muebles en un taller y llevar el control: inventario, empleados, carga de trabajo, maquinaria y recursos.',
+      en: 'Supports furniture production in a workshop and keeps it under control: inventory, employees, workload, machinery and resources.',
+    },
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Better Auth'],
+    image: tecnoFurniture,
+    liveUrl: 'https://tecnofurniture.vercel.app/',
+    loginPath: '/acceso',
+    demoAccess: { email: 'admin', password: 'admin' },
+  },
   {
     title: 'Teslo Shop',
     description: {
@@ -11,7 +36,7 @@ export const projects: Project[] = [
     },
     stack: ['Next.js', 'PostgreSQL', 'Prisma', 'PayPal'],
     image: thumbnail('9rvSCjKEbZk'),
-    demoUrl: 'https://www.youtube.com/watch?v=9rvSCjKEbZk',
+    videoUrl: 'https://www.youtube.com/watch?v=9rvSCjKEbZk',
     codeUrl: 'https://github.com/jeanortiz02/teslo-shop',
   },
   {
@@ -22,19 +47,8 @@ export const projects: Project[] = [
     },
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     image: thumbnail('clFrJqN2L3M'),
-    demoUrl: 'https://www.youtube.com/watch?v=clFrJqN2L3M',
+    videoUrl: 'https://www.youtube.com/watch?v=clFrJqN2L3M',
     codeUrl: 'https://github.com/jeanortiz02/uptask-mern',
-  },
-  {
-    title: 'Quiosco de Pedidos',
-    description: {
-      es: 'Pedidos para un quiosco: el cliente pide y la cocina lo ve.',
-      en: 'Kiosk ordering: the customer orders and the kitchen sees it.',
-    },
-    stack: ['Next.js', 'TypeScript', 'MongoDB'],
-    image: thumbnail('42nZ3We3ftU', 'hqdefault'),
-    demoUrl: 'https://www.youtube.com/watch?v=42nZ3We3ftU',
-    codeUrl: 'https://github.com/jeanortiz02/quiosco-next',
   },
 ]
 

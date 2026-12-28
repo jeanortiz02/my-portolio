@@ -6,7 +6,7 @@ La interfaz está disponible en inglés y español, utiliza el modo claro como t
 
 ## Características
 
-- Contenido bilingüe: abre en el idioma del navegador (inglés si no es español ni inglés) y recuerda el cambio manual.
+- Contenido bilingüe: abre siempre en español y recuerda el cambio manual a inglés.
 - Temas claro y oscuro con preferencia guardada en el navegador.
 - Diseño responsive basado en componentes reutilizables.
 - Narrativa orientada a reclutamiento: experiencia, educación, proyectos, stack y contacto.

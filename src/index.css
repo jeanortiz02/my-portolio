@@ -78,6 +78,8 @@ body {
   .panel-wrap { padding-inline: var(--gutter); }
   .panel { max-width: var(--content); margin-inline: auto; }
   .inset { padding-inline: var(--inset); }
+  /* Contenido de una banda a todo el ancho, alineado con la retícula */
+  .shell { max-width: calc(var(--content) + 2 * var(--gutter)); margin-inline: auto; padding-inline: calc(var(--gutter) + var(--inset)); }
   @media (min-width: 640px) { .section { padding-top: 9rem; } }
 
   .section-title {
@@ -272,11 +274,10 @@ body {
   --surface: var(--glass-dark);
   --surface-edge: var(--glass-edge-dark);
   color: var(--white);
-  background:
-    radial-gradient(circle at 85% 8%, rgb(0 106 255 / 0.38), transparent 50%),
-    radial-gradient(circle at 4% 100%, rgb(151 229 255 / 0.14), transparent 45%),
-    var(--gradient-slate);
+  background: var(--ink);
 }
+/* En oscuro la página ya es ink: la banda se distingue con slate */
+.dark .showcase { background: var(--slate); }
 .showcase .btn-primary, .play-button { background: var(--white); color: var(--blue-deep); box-shadow: 0 10px 30px rgb(11 23 43 / 0.3); }
 .play-button { transition: transform 0.3s; }
 .group:hover > span > .play-button { transform: scale(1.1); }

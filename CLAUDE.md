@@ -46,7 +46,7 @@ La referencia visual es [docs/design-system/](docs/design-system/README.md), ext
 - No inventar colores, radios ni tamaños fuera de los tokens.
 - En `src/` usar solo colores y gradientes de los tokens (lo pidió expresamente).
 
-**Estado actual:** `src/` sigue este design system. El tema claro es el inicial; el oscuro es una extensión definida solo en `src/index.css` (el design system no tiene tokens oscuros). El idioma inicial es el del navegador (es o en); si no es ninguno, inglés. Solo se guarda cuando la persona lo cambia.
+**Estado actual:** `src/` sigue este design system. El tema claro es el inicial; el oscuro es una extensión definida solo en `src/index.css` (el design system no tiene tokens oscuros). El idioma inicial es siempre español; el inglés se guarda solo si la persona lo elige.
 
 **Layout:** no meter todo en tarjetas. Organizar con tipografía, espacio y líneas finas; reservar cajas y vidrio para lo que lo necesite (navegación, menú, cierre).
 

@@ -12,20 +12,9 @@ const getInitialTheme = (): Theme =>
 // Solo se guarda cuando la persona cambia el idioma a mano.
 const languageKey = 'portfolio-language-choice'
 
-const getInitialLanguage = (): Language => {
-  const savedLanguage = window.localStorage.getItem(languageKey)
-
-  if (savedLanguage === 'es' || savedLanguage === 'en') {
-    return savedLanguage
-  }
-
-  // El primer idioma del navegador que la web tenga; si ninguno, inglés.
-  const preferred = window.navigator.languages
-    .map((tag) => tag.slice(0, 2).toLowerCase())
-    .find((code): code is Language => code === 'es' || code === 'en')
-
-  return preferred ?? 'en'
-}
+// Español por defecto; inglés solo si la persona lo elige.
+const getInitialLanguage = (): Language =>
+  window.localStorage.getItem(languageKey) === 'en' ? 'en' : 'es'
 
 export function usePreferences() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)

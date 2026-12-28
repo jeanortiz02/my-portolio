@@ -9,8 +9,14 @@ export interface Project {
   description: LocalizedText
   stack: string[]
   image: string
-  demoUrl: string
-  codeUrl: string
+  /** App publicada. Si existe, es la acción principal. */
+  liveUrl?: string
+  videoUrl?: string
+  codeUrl?: string
+  /** Cuenta de prueba pública, sin datos reales. Se rellena en el login de la app. */
+  demoAccess?: { email: string; password: string }
+  /** Ruta del login cuando no es /login. */
+  loginPath?: string
 }
 
 export interface SkillGroup {

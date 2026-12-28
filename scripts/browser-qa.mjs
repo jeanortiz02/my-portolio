@@ -108,10 +108,6 @@ try {
     mobile: false,
   })
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
-  // La prueba parte de un navegador en inglés, sea cual sea el idioma del equipo.
-  await send('Page.addScriptToEvaluateOnNewDocument', {
-    source: "Object.defineProperty(navigator, 'languages', { get: () => ['en-US'] })",
-  })
   await send('Page.navigate', { url: 'http://localhost:4173/' })
   await new Promise((resolvePromise) => setTimeout(resolvePromise, 650))
   await evaluate('document.fonts.ready')
@@ -179,7 +175,7 @@ try {
   await evaluate(`document.querySelectorAll('#projects [role="tab"]')[1]?.click()`)
   const projectSwitch = await evaluate(`document.querySelector('#projects h3')?.textContent`)
 
-  await evaluate(`document.querySelector('[aria-label="Cambiar a español"]')?.click()`)
+  await evaluate(`document.querySelector('[aria-label="Switch to English"]')?.click()`)
   const languageToggle = await evaluate(`({
     language: document.documentElement.lang,
     projectsHeading: document.querySelector('#projects h2')?.textContent,
@@ -187,7 +183,7 @@ try {
     cvLabel: document.querySelector('[data-cv-control]')?.textContent?.trim(),
   })`)
 
-  await evaluate(`document.querySelector('[aria-label="Activar modo oscuro"]')?.click()`)
+  await evaluate(`document.querySelector('[aria-label="Switch to dark mode"]')?.click()`)
   const darkModeToggle = await evaluate(`({
     darkMode: document.documentElement.classList.contains('dark'),
     savedTheme: localStorage.getItem('portfolio-theme-choice'),
