@@ -1,8 +1,9 @@
+import certiplusBadge from '../assets/certiplus-badge.webp'
 import personalOs from '../assets/personal-os.webp'
 import francis from '../assets/testimonials/francis.webp'
 import nohemi from '../assets/testimonials/nohemi.webp'
 import tecnoFurniture from '../assets/tecnofurniture.webp'
-import type { Education, Experience, Project, Service, SkillGroup, Testimonial } from '../types/portfolio'
+import type { Certification, Education, Experience, Project, Service, SkillGroup, Testimonial } from '../types/portfolio'
 
 const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
@@ -167,6 +168,14 @@ export const education: Education[] = [
     period: { es: '2018 — 2020 · Cum Laude', en: '2018 — 2020 · Cum Laude' },
   },
 ]
+
+export const certification: Certification = {
+  name: 'Full Stack Developer Expert',
+  issuer: 'Certiplus',
+  badge: certiplusBadge,
+  period: { es: 'Dic 2026 — Dic 2029', en: 'Dec 2026 — Dec 2029' },
+  verifyUrl: 'https://certiplus.io/certification/validation?id=648fad30-5ca8-4f4f-8d97-63c679c867a9',
+}
 
 export const courses = [
   { es: 'Desarrollo Web Full Stack Avanzado', en: 'Advanced Full-Stack Web Development' },

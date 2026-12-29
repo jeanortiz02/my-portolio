@@ -1,6 +1,7 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
 import portrait from '../assets/jean-carlos-cutout.webp'
 import { whatsappUrl } from '../config/links'
+import { certification } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
@@ -16,6 +17,17 @@ export function Hero({ language }: { language: Language }) {
             <span className="word block">{copy.titleSecond}</span>
           </h1>
           <p className="mt-5 max-w-sm text-lg leading-7 text-muted">{copy.intro}</p>
+          <a href="#certification" className="group mt-6 inline-flex items-center gap-3">
+            <img src={certification.badge} alt="" width="64" height="64" className="size-16 rounded-full bg-white p-1" />
+            <span>
+              <span className="block text-sm text-muted">
+                {copy.certified} {certification.issuer}
+              </span>
+              <span className="block font-medium text-heading underline-offset-4 group-hover:underline">
+                {certification.name}
+              </span>
+            </span>
+          </a>
           <div className="mt-8 flex flex-wrap gap-2">
             <a href="#projects" className="btn btn-primary">
               {copy.primary}

@@ -1,6 +1,7 @@
+import { ArrowUpRight } from '@phosphor-icons/react'
 import { Collapsible } from '../components/Collapsible'
 import { SectionHeading } from '../components/SectionHeading'
-import { courses, education, experiences } from '../data/portfolio'
+import { certification, courses, education, experiences } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language } from '../types/portfolio'
 
@@ -33,6 +34,27 @@ export function ExperienceSection({ language }: { language: Language }) {
           </li>
         ))}
       </ol>
+
+      <h2 id="certification" className="section-title mt-20 mb-10" data-reveal>{copy.certification}</h2>
+      <div data-reveal className="grid items-center gap-6 pl-8 md:grid-cols-[12rem_1fr] md:gap-8">
+        <img
+          src={certification.badge}
+          alt=""
+          width="480"
+          height="480"
+          loading="lazy"
+          className="size-40 rounded-full bg-white p-2 md:size-48"
+        />
+        <div>
+          <p className="text-sm text-accent">{certification.period[language]}</p>
+          <h3 className="mt-1 text-3xl font-medium tracking-tight text-heading">{certification.name}</h3>
+          <p className="text-muted">{certification.issuer}</p>
+          <a href={certification.verifyUrl} target="_blank" rel="noreferrer" className="btn btn-outline mt-5">
+            {copy.verify}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
 
       <h2 className="section-title mt-20 mb-10" data-reveal>{copy.education}</h2>
       <ol className="timeline">

@@ -41,6 +41,15 @@ export interface Education {
   period: LocalizedText
 }
 
+export interface Certification {
+  name: string
+  issuer: string
+  badge: string
+  period: LocalizedText
+  /** Página pública donde se valida la credencial. */
+  verifyUrl: string
+}
+
 export interface Testimonial {
   name: string
   role: LocalizedText

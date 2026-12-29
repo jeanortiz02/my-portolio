@@ -20,6 +20,7 @@ export const translations = {
       primary: 'Ver proyectos',
       secondary: 'Escríbeme',
       portrait: 'Foto de Jean Carlos Ortiz',
+      certified: 'Certificado por',
       noteTitle: '¿Tienes una vacante?',
       noteText: 'Escríbeme y hablamos.',
       stats: [
@@ -28,7 +29,7 @@ export const translations = {
         { value: '14', label: 'Cursos' },
       ],
     },
-    experience: { title: 'Experiencia', education: 'Educación', courses: 'Cursos', more: 'Qué hago ahí' },
+    experience: { title: 'Experiencia', education: 'Educación', courses: 'Cursos', certification: 'Certificación', verify: 'Verificar certificado', more: 'Qué hago ahí' },
     projects: {
       title: 'Cosas que he hecho',
       demo: 'Ver video',
@@ -103,6 +104,7 @@ export const translations = {
       primary: 'See my work',
       secondary: 'Message me',
       portrait: 'Photo of Jean Carlos Ortiz',
+      certified: 'Certified by',
       noteTitle: 'Hiring?',
       noteText: "Write me and let's talk.",
       stats: [
@@ -111,7 +113,7 @@ export const translations = {
         { value: '14', label: 'Courses' },
       ],
     },
-    experience: { title: 'Experience', education: 'Education', courses: 'Courses', more: 'What I do there' },
+    experience: { title: 'Experience', education: 'Education', courses: 'Courses', certification: 'Certification', verify: 'Verify certificate', more: 'What I do there' },
     projects: {
       title: "Things I've built",
       demo: 'Watch video',
