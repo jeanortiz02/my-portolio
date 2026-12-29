@@ -317,11 +317,12 @@ html .service-card .btn:is(:hover, :focus-visible) { background: var(--white); c
 .play-button { transition: transform 0.3s; }
 .group:hover > span > .play-button { transform: scale(1.1); }
 
+.progress { animation: progress 10s linear forwards; transform-origin: left; }
+@keyframes progress { from { transform: scaleX(0); } }
+
 .showcase-in { animation: showcase-in 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes showcase-in { from { opacity: 0; translate: 0 1rem; } }
 
-.progress { animation: progress 6s linear forwards; transform-origin: left; }
-@keyframes progress { from { transform: scaleX(0); } }
 
 .cta {
   color: var(--white);

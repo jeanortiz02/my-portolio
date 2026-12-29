@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
-import { ArrowUpRight, CaretLeft, CaretRight, GithubLogo, Pause, Play, X } from '@phosphor-icons/react'
+import { ArrowUpRight, CaretLeft, CaretRight, GithubLogo, Play, X } from '@phosphor-icons/react'
 import { projects } from '../data/portfolio'
 import { translations } from '../data/translations'
 import type { Language, Project } from '../types/portfolio'
@@ -14,16 +14,15 @@ export function Projects({ language }: { language: Language }) {
   const copy = translations[language].projects
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [rotate, setRotate] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches,
-  )
-  const [hold, setHold] = useState(false)
+  const [keyboard, setKeyboard] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [autoplay] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const sectionRef = useRef<HTMLElement>(null)
   const playerRef = useRef<HTMLDivElement>(null)
   const touch = useRef({ x: 0, y: 0 })
   const project = projects[active]
 
+  // El cambio automático solo corre con la sección a la vista.
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       threshold: 0.35,
@@ -32,20 +31,13 @@ export function Projects({ language }: { language: Language }) {
     return () => observer.disconnect()
   }, [])
 
-  const show = (index: number) => {
+  const choose = (index: number) => {
     setActive(index)
     setPlaying(false)
   }
 
-  // Cuando la persona elige un proyecto, la rotación se detiene.
-  const choose = (index: number) => {
-    show(index)
-    setRotate(false)
-  }
-
   // El video se reproduce en la propia página; en móvil se desplaza hasta él.
   const togglePlay = () => {
-    setRotate(false)
     setPlaying(!playing)
     if (!playing) playerRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
@@ -78,25 +70,14 @@ export function Projects({ language }: { language: Language }) {
       <div
         data-reveal
         className="showcase py-16 sm:py-24"
-        onPointerEnter={(event) => event.pointerType === 'mouse' && setHold(true)}
-        onPointerLeave={() => setHold(false)}
-        onFocus={() => setHold(true)}
-        onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setHold(false)}
+        // Quien navega con teclado no pierde el proyecto que está leyendo.
+        onFocus={(event) => setKeyboard(event.target.matches(':focus-visible'))}
+        onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setKeyboard(false)}
       >
         <div className="shell flex flex-col">
-          <div className="mb-10 flex items-end justify-between gap-4">
-            <h2 id="projects-title" className="section-title">
-              {copy.title}
-            </h2>
-            <button
-              type="button"
-              className="icon-button shrink-0"
-              onClick={() => setRotate((value) => !value)}
-              aria-label={rotate ? copy.pause : copy.resume}
-            >
-              {rotate ? <Pause size={16} weight="fill" aria-hidden="true" /> : <Play size={16} weight="fill" aria-hidden="true" />}
-            </button>
-          </div>
+          <h2 id="projects-title" className="section-title mb-10">
+            {copy.title}
+          </h2>
 
           <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-6 lg:order-last lg:mt-10 lg:mb-0" role="tablist" aria-label={copy.title} onKeyDown={handleKeys}>
             {projects.map((item, index) => {
@@ -115,12 +96,13 @@ export function Projects({ language }: { language: Language }) {
                     selected ? 'max-sm:border-white max-sm:bg-white' : 'max-sm:border-white/40 sm:opacity-60 sm:hover:opacity-100'
                   }`}
                 >
-                  <span className="block h-1 overflow-hidden rounded-pill bg-white/25 max-sm:hidden">
+                  <span className="block h-1 overflow-hidden rounded-pill bg-white/25 max-sm:invisible max-sm:h-0">
                     {selected ? (
+                      // La barra es el reloj: al llenarse pasa al siguiente proyecto.
                       <span
-                        className={`block h-full bg-white ${rotate ? 'progress' : ''}`}
-                        style={{ animationPlayState: hold || !visible ? 'paused' : 'running' }}
-                        onAnimationEnd={() => show((active + 1) % projects.length)}
+                        className={`block h-full bg-white ${autoplay ? 'progress' : ''}`}
+                        style={{ animationPlayState: playing || keyboard || !visible ? 'paused' : 'running' }}
+                        onAnimationEnd={() => choose((active + 1) % projects.length)}
                       />
                     ) : null}
                   </span>
