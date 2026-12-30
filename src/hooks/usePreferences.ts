@@ -1,13 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { Language } from '../types/portfolio'
 
 type Theme = 'light' | 'dark'
 
-// Fondo blanco por defecto; el oscuro solo si la persona lo elige.
+// Por defecto manda el tema del dispositivo; solo se guarda si la persona lo cambia a mano.
 const themeKey = 'portfolio-theme-choice'
+const darkQuery = '(prefers-color-scheme: dark)'
 
-const getInitialTheme = (): Theme =>
-  window.localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light'
+const getSavedTheme = (): Theme | null => {
+  const saved = window.localStorage.getItem(themeKey)
+  return saved === 'light' || saved === 'dark' ? saved : null
+}
+
+const getDeviceTheme = (): Theme => (window.matchMedia(darkQuery).matches ? 'dark' : 'light')
+
+const subscribeToDeviceTheme = (onChange: () => void) => {
+  const media = window.matchMedia(darkQuery)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
 
 // Solo se guarda cuando la persona cambia el idioma a mano.
 const languageKey = 'portfolio-language-choice'
@@ -17,7 +28,9 @@ const getInitialLanguage = (): Language =>
   window.localStorage.getItem(languageKey) === 'en' ? 'en' : 'es'
 
 export function usePreferences() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [savedTheme, setSavedTheme] = useState<Theme | null>(getSavedTheme)
+  const deviceTheme = useSyncExternalStore(subscribeToDeviceTheme, getDeviceTheme)
+  const theme = savedTheme ?? deviceTheme
   const [language, setLanguageState] = useState<Language>(getInitialLanguage)
 
   const setLanguage = (next: Language) => {
@@ -45,7 +58,7 @@ export function usePreferences() {
     toggleTheme: () => {
       const next = theme === 'dark' ? 'light' : 'dark'
       window.localStorage.setItem(themeKey, next)
-      setTheme(next)
+      setSavedTheme(next)
     },
   }
 }

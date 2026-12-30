@@ -107,7 +107,13 @@ try {
     deviceScaleFactor: 1,
     mobile: false,
   })
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+  // El tema sigue al dispositivo: se fija en claro para que la prueba no dependa del equipo.
+  await send('Emulation.setEmulatedMedia', {
+    features: [
+      { name: 'prefers-reduced-motion', value: 'reduce' },
+      { name: 'prefers-color-scheme', value: 'light' },
+    ],
+  })
   await send('Page.navigate', { url: 'http://localhost:4173/' })
   await new Promise((resolvePromise) => setTimeout(resolvePromise, 650))
   await evaluate('document.fonts.ready')

@@ -16,7 +16,8 @@
       try {
         const savedTheme = localStorage.getItem('portfolio-theme-choice')
         const savedLanguage = localStorage.getItem('portfolio-language-choice')
-        const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light'
+        const deviceTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : deviceTheme
         const initialLanguage = savedLanguage === 'en' ? 'en' : 'es'
 
         document.documentElement.classList.toggle('dark', initialTheme === 'dark')
